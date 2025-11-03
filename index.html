@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundss Mail Dashboard - NeoPro (Full Feature)</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+
+    <style>
+        /* --- Neobrutalist Design Pro CSS (Full Feature) --- */
+        :root {
+            --neo-bg-main: #FFFFFF;
+            --neo-bg-alt: #F7F7F7; 
+            --neo-bg-body: #E8E8E8; 
+            --neo-bg-sidebar: #F0F4F8;
+            
+            --neo-text-primary: #000000;
+            --neo-text-secondary: #333333;
+            --neo-text-tertiary: #666666;
+            --neo-text-on-accent: #000000;
+            --neo-text-on-accent-light: #FFFFFF;
+
+            --neo-border-color: #000000;
+            --neo-border-thickness: 2.5px;
+            --neo-border-radius-sm: 5px;
+            --neo-border-radius-md: 8px;
+            --neo-border-radius-none: 0px;
+
+            --neo-accent-yellow: #FFDE03;
+            --neo-accent-blue: #007BFF;
+            --neo-accent-pink: #E83E8C;
+            --neo-accent-green: #28A745;
+            --neo-accent-red: #DC3545;
+            --neo-accent-purple: #6F42C1;
+            --neo-accent-orange: #FD7E14;
+            --neo-accent-teal: #20C997; 
+            --neo-accent-cyan: #17A2B8; 
+            --neo-accent-indigo: #6610F2; 
+            --neo-accent-lime: #A7D129; 
+
+
+            --neo-shadow-offset: 5px;
+            --neo-shadow: var(--neo-shadow-offset) var(--neo-shadow-offset) 0px var(--neo-border-color);
+            --neo-shadow-hover-intensity: 2px;
+            --neo-shadow-small-offset: 3px;
+            --neo-shadow-small: var(--neo-shadow-small-offset) var(--neo-shadow-small-offset) 0px var(--neo-border-color);
+
+            --neo-font-primary: 'Inter', sans-serif;
+            --neo-spacing-unit: 24px;
+            --neo-section-padding: calc(var(--neo-spacing-unit) * 1.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--neo-font-primary); background-color: var(--neo-bg-body);
+            color: var(--neo-text-primary); line-height: 1.6; font-weight: 400;
+            display: flex; min-height: 100vh; overflow: hidden; 
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        #startup-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--neo-bg-body); display: flex; 
+            justify-content: center; align-items: center;
+            z-index: 20000; padding: 20px; text-align: center;
+        }
+        .startup-content {
+            background-color: var(--neo-bg-main);
+            padding: calc(var(--neo-section-padding) * 1.5);
+            border: var(--neo-border-thickness) solid var(--neo-border-color);
+            box-shadow: var(--neo-shadow-offset) var(--neo-shadow-offset) 0px var(--neo-accent-blue);
+            border-radius: var(--neo-border-radius-md); max-width: 500px;
+        }
+        .startup-content h1 .app-icon, .startup-content h2 .app-icon { font-size: 1.5em; margin-right: 10px; }
+        .startup-content h1 { font-size: 1.8em; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; }
+        .startup-content p { margin-bottom: 20px; color: var(--neo-text-secondary); font-size: 1em; }
+        .startup-content .neo-button { margin-top: 10px; }
+        #initial-loader .spinner {
+             width: 40px; height: 40px; border-top-color: var(--neo-accent-blue); margin-top: 20px; display: inline-block;
+        }
+
+        .neo-dashboard-container {
+            display: none; flex-grow: 1; background-color: var(--neo-bg-main);
+            border: var(--neo-border-thickness) solid var(--neo-border-color);
+            box-shadow: var(--neo-shadow-offset) var(--neo-shadow-offset) 0px var(--neo-accent-blue);
+            margin: var(--neo-spacing-unit); border-radius: var(--neo-border-radius-md);
+            overflow: hidden;
+        }
+        .neo-dashboard-container.visible { display: flex; }
+
+        .neo-sidebar-left {
+            width: 270px; background-color: var(--neo-bg-sidebar);
+            border-right: var(--neo-border-thickness) solid var(--neo-border-color);
+            padding: var(--neo-spacing-unit); display: flex; flex-direction: column;
+            flex-shrink: 0; transition: width 0.3s ease, background-color 0.3s ease;
+        }
+        .neo-sidebar-header h2 {
+            font-size: 1.7em; font-weight: 800; color: var(--neo-text-primary); text-align: center;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .neo-sidebar-header h2 .app-icon { font-size: 1.3em; }
+        .neo-sidebar-header p { font-size: 0.8em; color: var(--neo-text-secondary); text-align: center; margin-top: 5px; font-weight: 500;}
+        .neo-sidebar-nav { display: flex; flex-direction: column; gap: 10px; }
+        .nav-group-title {
+            font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.5px;
+            color: var(--neo-text-tertiary); font-weight: 700;
+            margin-top: var(--neo-spacing-unit); margin-bottom: 8px; padding-left: 5px;
+        }
+        .neo-nav-button {
+            display: flex; align-items: center; gap: 12px;
+            padding: 10px 14px; font-size: 0.95em; font-weight: 600;
+            color: var(--neo-text-primary); background-color: var(--neo-bg-main);
+            border: var(--neo-border-thickness) solid var(--neo-border-color);
+            box-shadow: var(--neo-shadow-small); text-align: left; cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease, color 0.15s ease, filter 0.15s ease;
+            border-radius: var(--neo-border-radius-sm);
+        }
+        .neo-nav-button .neo-nav-icon { font-size: 1.1em; min-width: 22px; text-align: center; }
+        .neo-nav-button:hover:not(.active) { 
+            background-color: var(--neo-accent-yellow); color: var(--neo-text-on-accent);
+            transform: translate(var(--neo-shadow-hover-intensity), var(--neo-shadow-hover-intensity));
+            box-shadow: calc(var(--neo-shadow-small-offset) - var(--neo-shadow-hover-intensity)) 
+                        calc(var(--neo-shadow-small-offset) - var(--neo-shadow-hover-intensity)) 
+                        0px var(--neo-border-color);
+        }
+        .neo-nav-button.active {
+            color: var(--neo-text-on-accent-light); box-shadow: none;
+            transform: translate(var(--neo-shadow-small-offset), var(--neo-shadow-small-offset));
+        }
+        .neo-nav-button.active:hover { filter: brightness(0.92); color: var(--neo-text-on-accent-light); }
+        .neo-nav-button.active.compose-active { background-color: var(--neo-accent-blue); }
+        .neo-nav-button.active.recipients-active { background-color: var(--neo-accent-pink); }
+        .neo-nav-button.active.send-active { background-color: var(--neo-accent-green); }
+        .neo-nav-button.active.emailExtractor-active { background-color: var(--neo-accent-orange); }
+        .neo-nav-button.active.dorkGenerator-active { background-color: var(--neo-accent-purple); }
+        .neo-nav-button.active.massGo-active { background-color: var(--neo-accent-teal); } 
+        .neo-nav-button.active.settings-active { background-color: var(--neo-accent-indigo); } 
+        .neo-nav-button.active.howToUse-active { background-color: #78909C; }
+        
+        .neo-main-content-area {
+            flex-grow: 1; padding: var(--neo-spacing-unit); overflow-y: auto;
+            display: flex; flex-direction: column;
+            background-image: linear-gradient(45deg, var(--neo-bg-alt) 25%, transparent 25%), 
+                              linear-gradient(-45deg, var(--neo-bg-alt) 25%, transparent 25%),
+                              linear-gradient(45deg, transparent 75%, var(--neo-bg-alt) 75%),
+                              linear-gradient(-45deg, transparent 75%, var(--neo-bg-alt) 75%);
+            background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            transition: background-color 0.3s ease;
+        }
+        .main-content-header {
+            margin-bottom: var(--neo-spacing-unit); background-color: var(--neo-bg-main);
+            padding: var(--neo-section-padding); margin: calc(-1 * var(--neo-spacing-unit));
+            margin-bottom: var(--neo-spacing-unit); border: var(--neo-border-thickness) solid var(--neo-border-color);
+            box-shadow: var(--neo-shadow); border-radius: var(--neo-border-radius-sm);
+        }
+        #current-section-title {
+            font-size: 1.8em; font-weight: 800; color: var(--neo-text-primary);
+            display: flex; align-items: center; gap: 12px;
+        }
+        #current-section-title .title-icon { font-size: 1.3em; } 
+        .neo-content-pane { display: none; flex-direction: column; gap: var(--neo-spacing-unit); flex-grow: 1; }
+        .neo-content-pane.active { display: flex; }
+
+        .neo-card, .form-section, .status-section, .recipients-section, .attachment-section, .tool-section, .how-to-use-section, .settings-section {
+            background-color: var(--neo-bg-main); border: var(--neo-border-thickness) solid var(--neo-border-color);
+            padding: var(--neo-section-padding); box-shadow: var(--neo-shadow);
+            border-radius: var(--neo-border-radius-md);
+        }
+        .neo-card h2, .form-section h2, .status-section h2, .recipients-section h2, .attachment-section h2, .tool-section h2, .how-to-use-section h2, .settings-section h2 {
+            font-size: 1.3em; font-weight: 700; margin-bottom: var(--neo-spacing-unit);
+            padding-bottom: 10px; border-bottom: var(--neo-border-thickness) dashed var(--neo-border-color);
+            display: flex; align-items: center; gap: 10px;
+        }
+        .neo-card h2 .section-icon, .form-section h2 .section-icon, .settings-section h2 .section-icon { font-size: 1.2em; }
+
+        .form-row { display: grid; grid-template-columns: 1fr; gap: var(--neo-spacing-unit); }
+        @media (min-width: 768px) { .form-row { grid-template-columns: 1fr 1fr; } }
+        .input-group { position: relative; display: flex; flex-direction: column; }
+        .input-group label {
+            margin-bottom: 8px; font-size: 0.9em; color: var(--neo-text-primary); font-weight: 600;
+            display: flex; align-items: center; 
+        }
+        input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea, .neo-select {
+            width: 100%; padding: 10px 14px; border: var(--neo-border-thickness) solid var(--neo-border-color);
+            border-radius: var(--neo-border-radius-sm); background-color: var(--neo-bg-main); color: var(--neo-text-primary);
+            font-size: 0.95em; font-family: var(--neo-font-primary);
+            box-shadow: inset 2px 2px 0px rgba(0,0,0,0.04); transition: all 0.2s ease;
+        }
+        input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="number"]:focus, textarea:focus, .neo-select:focus {
+            outline: none; border-color: var(--neo-accent-blue);
+            box-shadow: 0 0 0 var(--neo-border-thickness) var(--neo-accent-blue), 
+                        inset 2px 2px 0px rgba(0,0,0,0.08);
+        }
+        textarea { resize: vertical; min-height: 100px; max-height: 250px; }
+        .neo-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000000'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 20px; padding-right: 35px; }
+        body.theme-dark-mode .neo-select, body.theme-midnight-blue .neo-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E0E0E0'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E"); }
+
+        .tooltip {
+            position: relative; display: inline-block; margin-left: 8px; cursor: help;
+        }
+        .tooltip .tooltip-icon {
+            background-color: var(--neo-accent-yellow); color: var(--neo-text-on-accent);
+            border-radius: 50%; width: 22px; height: 22px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-weight: 700; border: 1.5px solid var(--neo-border-color);
+            box-shadow: 2px 2px 0px var(--neo-border-color); font-size: 0.9em;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .tooltip:hover .tooltip-icon, .tooltip:focus-within .tooltip-icon {
+             transform: translateY(-1px); box-shadow: 3px 3px 0px var(--neo-border-color);
+        }
+        .tooltip .tooltiptext {
+            visibility: hidden; width: 280px; background-color: var(--neo-bg-main);
+            color: var(--neo-text-secondary); text-align: left; border-radius: var(--neo-border-radius-sm);
+            padding: 12px 15px; position: absolute; z-index: 1000;
+            bottom: 135%; left: 50%; margin-left: -140px; 
+            opacity: 0; transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+            border: var(--neo-border-thickness) solid var(--neo-border-color);
+            box-shadow: var(--neo-shadow); font-size: 0.88em; line-height: 1.5;
+        }
+        .tooltip:hover .tooltiptext, .tooltip:focus-within .tooltiptext { visibility: visible; opacity: 1; }
+        .tooltip .tooltiptext::after { 
+            content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px;
+            border-width: 6px; border-style: solid; border-color: var(--neo-border-color) transparent transparent transparent;
+        }
+         .tooltip .tooltiptext::before { 
+            content: ""; position: absolute; top: calc(100% - 2px); left: 50%; margin-left: -4px;
+            border-width: 4px; border-style: solid; border-color: var(--neo-bg-main) transparent transparent transparent; z-index: 1;
+        }
+
+        .editor-wrapper {
+            border: var(--neo-border-thickness) solid var(--neo-border-color); background: var(--neo-bg-main);
+            box-shadow: var(--neo-shadow); overflow: hidden; display: flex; flex-direction: column;
+            border-radius: var(--neo-border-radius-md);
+        }
+        .editor-wrapper:focus-within { border-color: var(--neo-accent-blue); box-shadow: var(--neo-shadow-offset) var(--neo-shadow-offset) 0px var(--neo-accent-blue); }
+        #editor, #massGoEditor { height: 250px; font-family: var(--neo-font-primary); font-size: 1em; }
+        .ql-toolbar.ql-snow { border-bottom: var(--neo-border-thickness) solid var(--neo-border-color); background-color: var(--neo-bg-alt); padding: 8px; }
+        .ql-container.ql-snow { border: none; flex-grow: 1; }
+        .ql-editor { min-height: 180px; padding: 15px; color: var(--neo-text-primary); background-color: var(--neo-bg-main); }
+        .ql-snow .ql-toolbar button, .ql-snow .ql-toolbar .ql-picker-label { border: 1.5px solid transparent; margin: 1px; padding: 4px; border-radius: var(--neo-border-radius-sm); }
+        .ql-snow .ql-toolbar button:hover, .ql-snow .ql-toolbar .ql-picker-label:hover { background-color: var(--neo-accent-yellow); border-color: var(--neo-border-color); color: var(--neo-text-on-accent); }
+        .ql-snow .ql-toolbar button.ql-active, .ql-snow .ql-toolbar .ql-picker-label.ql-active { background-color: var(--neo-accent-blue); border-color: var(--neo-border-color); color: var(--neo-text-on-accent-light); }
+        .ql-snow .ql-tooltip { background-color: var(--neo-bg-main); border: var(--neo-border-thickness) solid var(--neo-border-color); color: var(--neo-text-primary); box-shadow: var(--neo-shadow); border-radius: var(--neo-border-radius-md); padding: 8px; }
+        body.theme-dark-mode .ql-snow .ql-stroke, body.theme-midnight-blue .ql-snow .ql-stroke { stroke: var(--neo-text-primary); }
+        body.theme-dark-mode .ql-snow .ql-picker-label, body.theme-midnight-blue .ql-snow .ql-picker-label { color: var(--neo-text-primary); }
+        body.theme-dark-mode .ql-snow .ql-active .ql-stroke, body.theme-midnight-blue .ql-snow .ql-active .ql-stroke { stroke: var(--neo-text-on-accent-light); }
+        body.theme-dark-mode .ql-snow .ql-active .ql-picker-label, body.theme-midnight-blue .ql-snow .ql-active .ql-picker-label { color: var(--neo-text-on-accent-light); }
+
+
+        .drop-zone { border: var(--neo-border-thickness) dashed var(--neo-border-color); padding: 30px; text-align: center; cursor: pointer; transition: all 0.2s ease; background: var(--neo-bg-alt); border-radius: var(--neo-border-radius-md); }
+        .drop-zone:hover, .drop-zone.dragover { border-color: var(--neo-accent-blue); background: #E3F2FD; border-style: solid; }
+        body.theme-dark-mode .drop-zone:hover, body.theme-dark-mode .drop-zone.dragover,
+        body.theme-midnight-blue .drop-zone:hover, body.theme-midnight-blue .drop-zone.dragover { background: #334B60; }
+
+        .drop-zone .drop-zone-content .drop-zone-icon { font-size: 2.8rem; margin-bottom: 8px; line-height: 1; color: var(--neo-accent-blue); }
+        .drop-zone .drop-zone-content h4 { margin-bottom: 5px; font-weight: 700; font-size: 1.05em;}
+        .drop-zone .drop-zone-content p { font-size: 0.85em; color: var(--neo-text-tertiary); }
+        
+        .attachment-list { margin-top: var(--neo-spacing-unit); }
+        .attachment-list .no-items-message,
+        .recipients-list-display .no-items-message {
+            color: var(--neo-text-tertiary); text-align: center;
+            margin-top: 20px; margin-bottom: 20px;
+            font-style: italic; padding: 10px; display: block;
+        }
+        .attachment-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--neo-bg-main); border: var(--neo-border-thickness) solid var(--neo-border-color); margin-bottom: 8px; box-shadow: var(--neo-shadow-small); border-radius: var(--neo-border-radius-sm); }
+        .file-icon { width: 35px; height: 35px; background: var(--neo-accent-yellow); color: var(--neo-text-on-accent); border: var(--neo-border-thickness) solid var(--neo-border-color); display: flex; align-items: center; justify-content: center; font-size: 0.8em; font-weight: 700; margin-right: 10px; border-radius: var(--neo-border-radius-sm); }
+        
+        .recipients-tabs { display: flex; margin-bottom: var(--neo-spacing-unit); border: var(--neo-border-thickness) solid var(--neo-border-color); background-color: var(--neo-bg-alt); border-radius: var(--neo-border-radius-sm); overflow: hidden; }
+        .tab-btn { flex: 1; padding: 10px; background: transparent; border: none; border-right: var(--neo-border-thickness) solid var(--neo-border-color); cursor: pointer; font-weight: 700; transition: all 0.2s ease; color: var(--neo-text-primary); font-size: 0.9em; }
+        .tab-btn:last-child { border-right: none; }
+        .tab-btn.active { background: var(--neo-accent-pink); color: var(--neo-text-on-accent-light); }
+        .tab-btn:hover:not(.active) { background: var(--neo-accent-yellow); color: var(--neo-text-on-accent); }
+        .tab-content-inner { display: none; flex-grow: 1; flex-direction: column; gap: 15px; }
+        .tab-content-inner.active { display: flex; }
+        .recipients-list-display { margin-top: 15px; padding: 15px; background-color: var(--neo-bg-alt); border: var(--neo-border-thickness) solid var(--neo-border-color); min-height: 100px; max-height: 200px; overflow-y: auto; flex-grow: 1; border-radius: var(--neo-border-radius-sm); }
+        .recipients-list-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed #CCC; font-size: 0.9em; }
+        body.theme-dark-mode .recipients-list-item, body.theme-midnight-blue .recipients-list-item { border-bottom: 1px dashed var(--neo-border-color); }
+        
+        .email-count, .credential-count { 
+            background: var(--neo-accent-yellow); color: var(--neo-text-on-accent); 
+            padding: 8px 15px; border: var(--neo-border-thickness) solid var(--neo-border-color); 
+            box-shadow: var(--neo-shadow-small); font-weight: 700; display: inline-block; 
+            margin-top: var(--neo-spacing-unit); align-self: flex-start; 
+            border-radius: var(--neo-border-radius-sm); font-size: 0.95em;
+        }
+        .neo-button {
+            padding: 10px 20px; font-size: 0.95em; font-weight: 700;
+            border: var(--neo-border-thickness) solid var(--neo-border-color);
+            box-shadow: var(--neo-shadow); cursor: pointer; text-align: center;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease, filter 0.15s ease, color 0.15s ease;
+            display: inline-flex; align-items: center; gap: 8px;
+            text-decoration: none; border-radius: var(--neo-border-radius-sm);
+        }
+        .neo-button:hover:not(:disabled) { transform: translate(var(--neo-shadow-hover-intensity), var(--neo-shadow-hover-intensity)); box-shadow: calc(var(--neo-shadow-offset) - var(--neo-shadow-hover-intensity)) calc(var(--neo-shadow-offset) - var(--neo-shadow-hover-intensity)) 0px var(--neo-border-color); filter: brightness(1.05); }
+        .neo-button:active:not(:disabled) { transform: translate(var(--neo-shadow-offset), var(--neo-shadow-offset)); box-shadow: none; filter: brightness(0.95); }
+        .neo-button:disabled { background-color: #BDBDBD !important; color: #757575 !important; border-color: #757575 !important; box-shadow: var(--neo-shadow-offset) var(--neo-shadow-offset) 0px #757575; cursor: not-allowed; transform: none; filter: none;}
+        .neo-button.neo-button-primary { background-color: var(--neo-accent-blue); color: var(--neo-text-on-accent-light); }
+        .neo-button.neo-button-primary:hover:not(:disabled) { background-color: #0056b3; }
+        .neo-button.neo-button-success { background-color: var(--neo-accent-green); color: var(--neo-text-on-accent-light); }
+        .neo-button.neo-button-success:hover:not(:disabled) { background-color: #1e7e34; }
+        .neo-button.neo-button-danger { background-color: var(--neo-accent-red); color: var(--neo-text-on-accent-light); }
+        .neo-button.neo-button-danger:hover:not(:disabled) { background-color: #bd2130; }
+        .neo-button.neo-button-warning { background-color: var(--neo-accent-yellow); color: var(--neo-text-on-accent); }
+        .neo-button.neo-button-warning:hover:not(:disabled) { background-color: #ffc107; }
+        .neo-button.neo-button-purple { background-color: var(--neo-accent-purple); color: var(--neo-text-on-accent-light); }
+        .neo-button.neo-button-purple:hover:not(:disabled) { background-color: #5a1e96; }
+        .neo-button.neo-button-orange { background-color: var(--neo-accent-orange); color: var(--neo-text-on-accent); }
+        .neo-button.neo-button-orange:hover:not(:disabled) { background-color: #e0620e; }
+        .neo-button.neo-button-teal { background-color: var(--neo-accent-teal); color: var(--neo-text-on-accent-light); }
+        .neo-button.neo-button-teal:hover:not(:disabled) { background-color: #138496; } 
+        .neo-button.neo-button-cyan { background-color: var(--neo-accent-cyan); color: var(--neo-text-on-accent-light); }
+        .neo-button.neo-button-cyan:hover:not(:disabled) { background-color: #117a8b; }
+        .neo-button.neo-button-indigo { background-color: var(--neo-accent-indigo); color: var(--neo-text-on-accent-light); } 
+        .neo-button.neo-button-indigo:hover:not(:disabled) { background-color: #510bc4;} 
+        .neo-button.neo-button-lime { background-color: var(--neo-accent-lime); color: var(--neo-text-on-accent); } 
+        .neo-button.neo-button-lime:hover:not(:disabled) { background-color: #82a31e;} 
+
+        .action-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--neo-spacing-unit); }
+        .remove-attachment, .remove-recipient-btn { padding: 5px 10px; font-size: 0.8em; font-weight: 600; }
+        
+        .status-message { font-size: 1.1em; text-align: center; font-weight: 700; margin-bottom: 10px; padding: 10px; border: var(--neo-border-thickness) solid var(--neo-border-color); background-color: var(--neo-bg-alt); border-radius: var(--neo-border-radius-md); display:none; }
+        .status-message.info { color: var(--neo-accent-blue); border-color: var(--neo-accent-blue); background-color: #E3F2FD;}
+        .status-message.error { color: var(--neo-accent-red); border-color: var(--neo-accent-red); background-color: #FFEBEE; }
+        .status-message.success { color: var(--neo-accent-green); border-color: var(--neo-accent-green); background-color: #E8F5E9;}
+        .status-message.warning { color: var(--neo-text-on-accent); border-color: var(--neo-accent-yellow); background-color: #FFF9C4;}
+        body.theme-dark-mode .status-message.info, body.theme-midnight-blue .status-message.info { background-color: #01579B; color: #E1F5FE; border-color: var(--neo-accent-blue); }
+        body.theme-dark-mode .status-message.error, body.theme-midnight-blue .status-message.error { background-color: #B71C1C; color: #FFEBEE; border-color: var(--neo-accent-red); }
+        body.theme-dark-mode .status-message.success, body.theme-midnight-blue .status-message.success { background-color: #1B5E20; color: #E8F5E9; border-color: var(--neo-accent-green); }
+        body.theme-dark-mode .status-message.warning, body.theme-midnight-blue .status-message.warning { background-color: #F57F17; color: #FFFDE7; border-color: var(--neo-accent-yellow); }
+
+
+        .progress-bar-container { width: 100%; background-color: var(--neo-bg-alt); border: var(--neo-border-thickness) solid var(--neo-border-color); height: 26px; overflow: hidden; border-radius: var(--neo-border-radius-md); }
+        .progress-bar { height: 100%; width: 0%; background-color: var(--neo-accent-green); transition: width 0.4s ease-in-out; display: flex; align-items: center; justify-content: center; color: var(--neo-text-on-accent-light); font-weight: 600; font-size: 0.85em; }
+        .results-log { background-color: #263238; color: #ECEFF1; padding: 15px; border: var(--neo-border-thickness) solid var(--neo-border-color); font-family: 'Courier New', Courier, monospace; font-size: 0.85em; white-space: pre-wrap; flex-grow: 1; overflow-y: auto; min-height: 150px; line-height: 1.5; box-shadow: inset 2px 2px 0px rgba(0,0,0,0.2); border-radius: var(--neo-border-radius-md); }
+        .results-log .success { color: #A5D6A7; } .results-log .error { color: #EF9A9A; } .results-log .info { color: #90CAF9; } .results-log .warning { color: #FFD54F; }
+        body:not(.theme-default) .results-log { border-color: var(--neo-border-color); }
+
+        .summary-message { font-size: 1em; color: var(--neo-text-primary); text-align: center; font-weight: 600; padding: 12px; border: var(--neo-border-thickness) solid var(--neo-border-color); margin-top: 10px; background-color: var(--neo-bg-alt); border-radius: var(--neo-border-radius-md); }
+        
+        .tool-section { margin-bottom: var(--neo-spacing-unit); }
+        .tool-section .input-area, .tool-section .output-area {
+            margin-bottom: var(--neo-spacing-unit);
+        }
+        .tool-section .area-header {
+            font-weight: 700;
+            font-size: 1.05em;
+            color: var(--neo-text-primary);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: var(--neo-border-thickness) dashed var(--neo-bg-alt); 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .tool-section .area-header .count-badge {
+            font-size: 0.85em;
+            font-weight: 700;
+            background-color: var(--neo-accent-yellow);
+            color: var(--neo-text-on-accent);
+            padding: 4px 10px;
+            border-radius: var(--neo-border-radius-sm);
+            border: 1.5px solid var(--neo-border-color);
+            box-shadow: var(--neo-shadow-small-offset) var(--neo-shadow-small-offset) 0px var(--neo-border-color);
+            margin-left: 10px;
+        }
+
+        .dork-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 5px; }
+        
+        #generatedDorkOutput, #extractedEmailsOutput {
+            background-color: var(--neo-bg-alt); 
+            border: var(--neo-border-thickness) solid var(--neo-border-color);
+            padding: 15px; min-height: 100px; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+            white-space: pre-wrap; word-break: break-all; font-size: 0.9em;
+            border-radius: var(--neo-border-radius-sm); 
+            line-height: 1.6; color: var(--neo-text-secondary); position: relative;
+            box-shadow: inset 2px 2px 3px rgba(0,0,0,0.06); 
+        }
+
+        .output-actions { display: flex; justify-content: flex-end; margin-top: 10px; gap: 8px; }
+        .copy-button {
+            font-size: 0.8em !important; padding: 6px 12px !important;
+            background-color: var(--neo-accent-teal); color: var(--neo-text-on-accent-light);
+        }
+        .copy-button:hover:not(:disabled) { background-color: #117964; } 
+        .copy-button.copied { background-color: var(--neo-accent-green) !important; }
+        
+        .spinner { display: inline-block; width: 20px; height: 20px; border: 3px solid rgba(0,0,0,.1); border-radius: 50%; border-top-color: var(--neo-accent-blue); animation: spin 1s ease-in-out infinite; margin-left: 10px; vertical-align: middle; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .how-to-use-section p, .how-to-use-section li { margin-bottom: 12px; line-height: 1.75; font-size: 0.95em; color: var(--neo-text-secondary);}
+        .how-to-use-section h3 { font-size: 1.1em; margin-top: var(--neo-spacing-unit); margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid #ddd; display: flex; align-items: center; gap: 8px; }
+        body.theme-dark-mode .how-to-use-section h3, body.theme-midnight-blue .how-to-use-section h3 { border-bottom: 1px solid var(--neo-border-color); }
+        .how-to-use-section h3 .section-icon { font-size: 1.1em; color: var(--neo-accent-teal); }
+        .how-to-use-section ul, .how-to-use-section ol { margin-left: 25px; margin-bottom: 15px; }
+        .how-to-use-section strong { font-weight: 600; color: var(--neo-text-primary); }
+        .how-to-use-section code { background-color: var(--neo-bg-alt); padding: 2px 6px; border: 1px solid #ccc; border-radius: var(--neo-border-radius-sm); font-family: Consolas, Menlo, Monaco, Courier, monospace; font-size: 0.85em; color: var(--neo-accent-red); }
+        body.theme-dark-mode .how-to-use-section code, body.theme-midnight-blue .how-to-use-section code { border-color: var(--neo-border-color); }
+        .how-to-use-section pre { background-color: #263238; color: #ECEFF1; padding: 15px; border: var(--neo-border-thickness) solid var(--neo-border-color); border-radius: var(--neo-border-radius-md); overflow-x: auto; margin-bottom: 15px; font-family: Consolas, Menlo, Monaco, Courier, monospace; font-size: 0.85em; }
+        body:not(.theme-default) .how-to-use-section pre { border-color: var(--neo-border-color); }
+
+        .how-to-use-section .highlight { background-color: var(--neo-accent-yellow); padding: 1px 5px; border-radius: var(--neo-border-radius-sm); border: 1px solid var(--neo-border-color); font-weight: 600; color: var(--neo-text-on-accent); }
+        .how-to-use-section a.neo-link { color: var(--neo-accent-blue); text-decoration: none; font-weight: 600; border-bottom: 2px solid transparent; transition: border-color 0.2s; }
+        .how-to-use-section a.neo-link:hover { border-bottom-color: var(--neo-accent-blue); }
+
+        #neo-toast-container {
+            position: fixed; bottom: 20px; right: 20px; z-index: 10000; 
+            display: flex; flex-direction: column; gap: 10px; max-width: 320px;
+        }
+        .neo-toast {
+            padding: 12px 20px; border-radius: var(--neo-border-radius-sm);
+            border: var(--neo-border-thickness) solid var(--neo-border-color);
+            box-shadow: var(--neo-shadow); font-weight: 600; font-size: 0.9em;
+            opacity: 0; transform: translateX(calc(100% + 20px)); 
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            color: var(--neo-text-on-accent-light); 
+        }
+        .neo-toast.show { opacity: 1; transform: translateX(0); }
+        .neo-toast.success { background-color: var(--neo-accent-green); }
+        .neo-toast.info { background-color: var(--neo-accent-blue); }
+        .neo-toast.warning { background-color: var(--neo-accent-yellow); color: var(--neo-text-on-accent); }
+        .neo-toast.error { background-color: var(--neo-accent-red); }
+
+        .credential-upload-group {
+            display: flex; flex-direction: column; gap: 10px;
+            align-items: flex-start;
+        }
+        .credential-upload-group .neo-button {
+             margin-bottom: 5px;
+        }
+         .credential-count {
+            margin-top: 0; 
+            padding: 6px 12px; font-size: 0.9em;
+            background-color: var(--neo-bg-alt); 
+            color: var(--neo-text-secondary);
+            border: 1.5px dashed var(--neo-border-color);
+            box-shadow: none;
+        }
+        
+        #aiWriterModal {
+            display: none; position: fixed; z-index: 1001; left: 0; top: 0;
+            width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5);
+            align-items: center; justify-content: center; padding:20px;
+        }
+        .ai-modal-content {
+            background-color: var(--neo-bg-main); margin: auto; padding: var(--neo-section-padding);
+            border: var(--neo-border-thickness) solid var(--neo-border-color); width: 90%; max-width: 700px;
+            box-shadow: var(--neo-shadow-offset) var(--neo-shadow-offset) 10px var(--neo-accent-indigo);
+            border-radius: var(--neo-border-radius-md); display: flex; flex-direction: column; gap: 15px;
+            max-height: 90vh;
+        }
+        .ai-modal-content h3 {
+            font-size: 1.4em; font-weight: 700; color: var(--neo-accent-indigo); text-align: center;
+            margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        #aiWriterPrompt { 
+            min-height: 120px; 
+            background-color: var(--neo-bg-alt);
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.05);
+            max-height: 45vh; 
+        }
+        .ai-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
+
+
+        @media (max-width: 1024px) {
+            .neo-dashboard-container.visible { flex-direction: column; } 
+            .neo-dashboard-container { margin: 10px; }
+            .neo-sidebar-left { width: 100%; border-right: none; border-bottom: var(--neo-border-thickness) solid var(--neo-border-color); padding: var(--neo-spacing-unit); box-shadow: var(--neo-shadow-offset) var(--neo-shadow-offset) 0px var(--neo-accent-blue); }
+            .neo-sidebar-nav { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+            .neo-nav-button { flex-grow: 1; min-width: 150px; justify-content: center; }
+            .nav-group-title { width: 100%; text-align: center; padding-left: 0; margin-top: 15px; }
+            .neo-main-content-area { padding: var(--neo-spacing-unit); min-height: 500px; }
+            .main-content-header { margin: calc(-1 * var(--neo-spacing-unit)) calc(-1 * var(--neo-spacing-unit)) var(--neo-spacing-unit) calc(-1 * var(--neo-spacing-unit)); padding: var(--neo-section-padding);}
+            #current-section-title { font-size: 1.5em; }
+        }
+        @media (max-width: 768px) {
+            .neo-dashboard-container { margin: 5px; border-width: 2px; }
+            .neo-sidebar-left { padding: 15px; }
+            .neo-nav-button { font-size: 0.9em; padding: 8px 10px; flex-basis: calc(50% - 5px); }
+            .nav-group-title { font-size: 0.7em; }
+            .main-content-header { padding: 15px; }
+            #current-section-title { font-size: 1.3em; }
+            .form-row { grid-template-columns: 1fr; }
+            .neo-card h2, .form-section h2, .status-section h2, .recipients-section h2, .attachment-section h2, .tool-section h2, .how-to-use-section h2, .settings-section h2 { font-size: 1.15em; }
+            .action-buttons { flex-direction: column; }
+            .action-buttons .neo-button { width: 100%; }
+            .recipients-tabs { flex-direction: column; }
+            .tab-btn { border-right: none; border-bottom: var(--neo-border-thickness) solid var(--neo-border-color); }
+            .tab-btn:last-child { border-bottom: none; }
+            .ql-toolbar.ql-snow { overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap; padding: 6px 2px; }
+            #editor, #massGoEditor { height: 180px; } .ql-editor { min-height: 120px; }
+            .dork-options { grid-template-columns: 1fr; }
+            #neo-toast-container { right: 10px; bottom: 10px; max-width: calc(100% - 20px); }
+            .startup-content { padding: var(--neo-section-padding); width: 90%;}
+            .startup-content h1 {font-size: 1.5em;}
+            .ai-modal-content { width: 95%; padding: calc(var(--neo-section-padding) * 0.8); }
+        }
+
+        /* --- THEME DEFINITIONS --- */
+        .theme-dark-mode {
+            --neo-bg-main: #2D2D2D; --neo-bg-alt: #3C3C3C; --neo-bg-body: #1E1E1E; --neo-bg-sidebar: #252525;
+            --neo-text-primary: #E0E0E0; --neo-text-secondary: #BDBDBD; --neo-text-tertiary: #9E9E9E; --neo-border-color: #555555;
+            --neo-accent-yellow: #FFD600; --neo-accent-blue: #29B6F6; --neo-accent-pink: #F06292; --neo-accent-green: #69F0AE;
+            --neo-accent-red: #EF5350; --neo-accent-purple: #BA68C8; --neo-accent-orange: #FFB74D; --neo-accent-teal: #4DB6AC;
+            --neo-accent-cyan: #4DD0E1; --neo-accent-indigo: #7986CB; --neo-accent-lime: #DCE775;
+        }
+        .theme-ocean-breeze {
+            --neo-bg-main: #E0F7FA; --neo-bg-alt: #B2EBF2; --neo-bg-body: #A0D2DB; --neo-bg-sidebar: #C8F0F8;
+            --neo-text-primary: #004D40; --neo-text-secondary: #00695C; --neo-text-tertiary: #00796B; --neo-border-color: #00796B;
+            --neo-accent-yellow: #FFEB3B; --neo-accent-blue: #03A9F4; --neo-accent-pink: #EC407A; --neo-accent-green: #4CAF50;
+            --neo-accent-red: #F44336; --neo-accent-purple: #9C27B0; --neo-accent-orange: #FF9800; --neo-accent-teal: #009688;
+        }
+        .theme-forest-green {
+            --neo-bg-main: #E8F5E9; --neo-bg-alt: #C8E6C9; --neo-bg-body: #A5D6A7; --neo-bg-sidebar: #D7ECD9;
+            --neo-text-primary: #1B5E20; --neo-text-secondary: #2E7D32; --neo-text-tertiary: #388E3C; --neo-text-on-accent: #FFFFFF;
+            --neo-text-on-accent-light: #000000; --neo-border-color: #2E7D32;
+            --neo-accent-yellow: #FFC107; --neo-accent-blue: #1E88E5; --neo-accent-pink: #D81B60; --neo-accent-green: #43A047;
+            --neo-accent-red: #E53935; --neo-accent-purple: #8E24AA; --neo-accent-orange: #FB8C00; --neo-accent-teal: #00897B;
+        }
+        .theme-royal-purple {
+            --neo-bg-main: #F3E5F5; --neo-bg-alt: #E1BEE7; --neo-bg-body: #CE93D8; --neo-bg-sidebar: #EADFF2;
+            --neo-text-primary: #4A148C; --neo-text-secondary: #6A1B9A; --neo-text-tertiary: #7B1FA2; --neo-text-on-accent: #FFFFFF;
+            --neo-text-on-accent-light: #000000; --neo-border-color: #6A1B9A;
+            --neo-accent-yellow: #FFD700; --neo-accent-blue: #7E57C2; --neo-accent-pink: #F48FB1; --neo-accent-green: #81C784;
+            --neo-accent-red: #E57373; --neo-accent-purple: #AB47BC; --neo-accent-orange: #FFB74D; --neo-accent-teal: #4DB6AC;
+        }
+        .theme-sunset-orange {
+            --neo-bg-main: #FFF3E0; --neo-bg-alt: #FFE0B2; --neo-bg-body: #FFCC80; --neo-bg-sidebar: #FFF8E1;
+            --neo-text-primary: #E65100; --neo-text-secondary: #F57C00; --neo-text-tertiary: #FB8C00; --neo-border-color: #F57C00;
+            --neo-accent-yellow: #FFFF00; --neo-accent-blue: #FF7043; --neo-accent-pink: #EC407A; --neo-accent-green: #FFB74D;
+            --neo-accent-red: #D32F2F; --neo-accent-purple: #BF360C; --neo-accent-orange: #FF8A65; --neo-accent-teal: #FFCA28;
+        }
+        .theme-monochrome-gray {
+            --neo-bg-main: #ECEFF1; --neo-bg-alt: #CFD8DC; --neo-bg-body: #B0BEC5; --neo-bg-sidebar: #E0E0E0;
+            --neo-text-primary: #263238; --neo-text-secondary: #455A64; --neo-text-tertiary: #607D8B; --neo-text-on-accent: #FFFFFF;
+            --neo-text-on-accent-light: #000000; --neo-border-color: #546E7A;
+            --neo-accent-yellow: #1976D2; --neo-accent-blue: #1976D2; --neo-accent-pink: #1976D2; --neo-accent-green: #1976D2;
+            --neo-accent-red: #D32F2F; --neo-accent-purple: #1976D2; --neo-accent-orange: #1976D2; --neo-accent-teal: #1976D2;
+        }
+        .theme-cherry-blossom {
+            --neo-bg-main: #FFF0F5; --neo-bg-alt: #FFE4E1; --neo-bg-body: #FFC0CB; --neo-bg-sidebar: #FFF5FA;
+            --neo-text-primary: #8B008B; --neo-text-secondary: #C71585; --neo-text-tertiary: #DB7093; --neo-border-color: #C71585;
+            --neo-accent-yellow: #FFB6C1; --neo-accent-blue: #FF69B4; --neo-accent-pink: #FF1493; --neo-accent-green: #90EE90;
+            --neo-accent-red: #DC143C; --neo-accent-purple: #DA70D6; --neo-accent-orange: #FFA07A; --neo-accent-teal: #AFEEEE;
+        }
+        .theme-desert-sand {
+            --neo-bg-main: #F5F5DC; --neo-bg-alt: #FAF0E6; --neo-bg-body: #F0E68C; --neo-bg-sidebar: #FFF8DC;
+            --neo-text-primary: #8B4513; --neo-text-secondary: #A0522D; --neo-text-tertiary: #CD853F; --neo-border-color: #A0522D;
+            --neo-accent-yellow: #FFDEAD; --neo-accent-blue: #B8860B; --neo-accent-pink: #BC8F8F; --neo-accent-green: #8FBC8F;
+            --neo-accent-red: #CD5C5C; --neo-accent-purple: #D2B48C; --neo-accent-orange: #FFA500; --neo-accent-teal: #20B2AA;
+        }
+        .theme-midnight-blue {
+            --neo-bg-main: #1C2331; --neo-bg-alt: #2A3B4D; --neo-bg-body: #0A192F; --neo-bg-sidebar: #16213E;
+            --neo-text-primary: #CCD6F6; --neo-text-secondary: #A8B2D1; --neo-text-tertiary: #8892B0; --neo-text-on-accent: #0A192F;
+            --neo-text-on-accent-light: #CCD6F6; --neo-border-color: #52698E;
+            --neo-accent-yellow: #FFCA28; --neo-accent-blue: #64FFDA; --neo-accent-pink: #F06292; --neo-accent-green: #4CAF50;
+            --neo-accent-red: #EF5350; --neo-accent-purple: #7E57C2; --neo-accent-orange: #FF9800; --neo-accent-teal: #26A69A;
+        }
+        .theme-minty-fresh {
+            --neo-bg-main: #F0FFF0; --neo-bg-alt: #E0EEE0; --neo-bg-body: #C1FFC1; --neo-bg-sidebar: #F5FFFA;
+            --neo-text-primary: #006400; --neo-text-secondary: #228B22; --neo-text-tertiary: #3CB371; --neo-border-color: #2E8B57;
+            --neo-accent-yellow: #ADFF2F; --neo-accent-blue: #AFEEEE; --neo-accent-pink: #FFB6C1; --neo-accent-green: #98FB98;
+            --neo-accent-red: #FA8072; --neo-accent-purple: #9370DB; --neo-accent-orange: #FFA07A; --neo-accent-teal: #20B2AA;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="startup-overlay">
+        <div class="startup-content">
+            <div id="internet-issue-message" style="display: none;">
+                <h1><span class="app-icon">🌐</span>Internet Issue</h1>
+                <p>Foundss Mail NeoPro requires an active internet connection to function correctly.</p>
+                <p>Please check your network settings and click retry.</p>
+                <button id="retry-connection-btn" class="neo-button neo-button-warning">🔄 Retry Connection</button>
+            </div>
+            <div id="welcome-message" style="display: none;">
+                <div class="neo-sidebar-header" style="margin-bottom: 20px;">
+                     <h2><span class="app-icon">📮</span>Welcome to Foundss Mail</h2>
+                     <p>NeoPro Edition</p>
+                </div>
+                <p>Your advanced email toolkit is ready. Let's boost your productivity!</p>
+                <button id="proceed-to-dashboard-btn" class="neo-button neo-button-success">🚀 Let's Get Started</button>
+            </div>
+            <div id="initial-loader">
+                <p style="font-size: 1.2em; font-weight: 500;">Initializing Foundss Mail NeoPro...</p>
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="neo-dashboard-container">
+        <aside class="neo-sidebar-left">
+            <div class="neo-sidebar-header">
+                <h2><span class="app-icon">📮</span>Foundss</h2>
+                <p>Made by LEHK ❤️</p>
+            </div>
+            <nav class="neo-sidebar-nav">
+                <div class="nav-group-title">Main Actions</div>
+                <button class="neo-nav-button active compose-active" data-section="compose" data-icon="✏️" data-title="Compose Email">
+                    <span class="neo-nav-icon">✏️</span> Compose
+                </button>
+                <button class="neo-nav-button" data-section="recipients" data-icon="👥" data-title="Manage Recipients">
+                    <span class="neo-nav-icon">👥</span> Recipients
+                </button>
+                <button class="neo-nav-button" data-section="send" data-icon="🚀" data-title="Send & Monitor">
+                    <span class="neo-nav-icon">🚀</span> Send & Monitor
+                </button>
+
+                <div class="nav-group-title">Productivity Tools</div>
+                <button class="neo-nav-button" data-section="massGo" data-icon="⚡" data-title="MassGo Campaigner">
+                    <span class="neo-nav-icon">⚡</span> MassGo
+                </button>
+                <button class="neo-nav-button" data-section="emailExtractor" data-icon="✂️" data-title="Email Extractor">
+                    <span class="neo-nav-icon">✂️</span> Email Extractor
+                </button>
+                <button class="neo-nav-button" data-section="dorkGenerator" data-icon="🔍" data-title="Google Dork Generator">
+                    <span class="neo-nav-icon">🔍</span> Dork Generator
+                </button>
+                
+                <div class="nav-group-title">Configuration & Support</div>
+                 <button class="neo-nav-button" data-section="settings" data-icon="⚙️" data-title="App Settings">
+                    <span class="neo-nav-icon">⚙️</span> Settings
+                </button>
+                <button class="neo-nav-button" data-section="howToUse" data-icon="❓" data-title="How to Use Guide">
+                    <span class="neo-nav-icon">❓</span> How To Use
+                </button>
+            </nav>
+        </aside>
+
+        <main class="neo-main-content-area">
+            <header class="main-content-header">
+                <h1 id="current-section-title"><span class="title-icon">✏️</span>Compose Email</h1>
+            </header>
+
+            <div id="compose" class="neo-content-pane active">
+                <div class="form-section">
+                     <h2><span class="section-icon">👤</span>Sender & Subject</h2>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="senderName">YOUR NAME (Display Name):</label>
+                            <input type="text" id="senderName" placeholder="E.g., Jane Doe" value="Foundss Mail NeoPro">
+                        </div>
+                        <div class="input-group">
+                            <label for="emailSubject">EMAIL SUBJECT:</label>
+                            <input type="text" id="emailSubject" placeholder="Compelling Email Subject Line" value="NeoPro Test: Enhanced Productivity Tools!">
+                        </div>
+                    </div>
+                     <p style="font-size:0.85em; color: var(--neo-text-tertiary); margin-top:10px;">
+                        Your Gmail Email and App Password for sending are configured in the <strong class="highlight" style="cursor:pointer;" onclick="document.querySelector('.neo-nav-button[data-section=\'settings\']').click()">⚙️ Settings</strong> tab.
+                    </p>
+                </div>
+                <div class="form-section" style="flex-grow: 1; display: flex; flex-direction: column;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--neo-spacing-unit);">
+                        <h2 style="margin-bottom:0; border-bottom:none;"><span class="section-icon">✍️</span>Email Content</h2>
+                        <button id="aiWriteAssistantBtn" class="neo-button neo-button-indigo" style="padding: 8px 15px; font-size: 0.9em;">✨ AI Write Assistant</button>
+                    </div>
+                    <div class="editor-wrapper" style="flex-grow: 1; display: flex; flex-direction: column;">
+                        <div id="editor">
+                            <p>Hello from the <strong>Foundss Mail NeoPro Dashboard</strong>!</p><p><br></p>
+                            <p>This version features advanced sending capabilities and AI assistance. Remember to set your Primary Gmail credentials and Google AI Studio API Key in the Settings tab!</p>
+                            <p><br></p><p>Best Regards,<br>The Foundss Team</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <h2><span class="section-icon">📎</span>Attachments</h2>
+                    <input type="file" id="attachments" multiple style="display: none;">
+                    <div class="drop-zone" id="dropZone">
+                        <div class="drop-zone-content">
+                            <div class="drop-zone-icon">📤</div>
+                            <h4>Drop files here or click to browse</h4>
+                            <p>Supported file types: PDF and images only.
+Do not upload: ZIP, TAR, or executable files.
+Recommended upload limit: Maximum total size of 25MB.</p>
+                        </div>
+                    </div>
+                    <div class="attachment-list" id="attachmentsList"><p class="no-items-message">No files attached yet.</p></div>
+                </div>
+            </div>
+
+            <div id="recipients" class="neo-content-pane">
+                <div class="recipients-section">
+                    <h2><span class="section-icon">➕</span>Add Recipients</h2>
+                    <div class="recipients-tabs">
+                        <button class="tab-btn active" data-tab-content="manual-entry">Manual Entry</button>
+                        <button class="tab-btn" data-tab-content="file-upload">File Upload</button>
+                    </div>
+                    <div id="manual-entry" class="tab-content-inner active">
+                        <div class="input-group">
+                            <label for="recipientsManual">Enter email addresses (one per line or comma/semicolon/space-separated):</label>
+                            <textarea id="recipientsManual" rows="5" placeholder="user1@example.com, user2@example.com; user3@example.com user4@example.com"></textarea>
+                        </div>
+                        <div class="action-buttons" style="margin-top: var(--neo-spacing-unit);"><button id="addManualEmailsBtn" class="neo-button neo-button-success">➕ Add These Emails</button></div>
+                    </div>
+                    <div id="file-upload" class="tab-content-inner">
+                         <p style="font-size: 0.9em; color: var(--neo-text-secondary); text-align: center; margin-bottom: var(--neo-spacing-unit);">Upload a .TXT or .CSV file. Emails should be one per line or separated by common delimiters.</p>
+                        <div class="action-buttons" style="margin-top: 0; justify-content: center;"><button id="loadTxtBtn" class="neo-button neo-button-warning">📄 Load from TXT</button><button id="loadCsvBtn" class="neo-button neo-button-purple">📊 Load from CSV</button></div>
+                    </div>
+                    <div class="email-count" id="emailCount" style="display: none;"><span id="recipientsCount">0</span> recipients ready</div>
+                </div>
+                <div class="recipients-section" style="flex-grow: 1; display: flex; flex-direction: column;">
+                    <h2><span class="section-icon">📋</span>Current Recipients List</h2>
+                    <div class="recipients-list-display" id="recipientsList"><p class="no-items-message">No recipients added yet.</p></div>
+                    <div class="action-buttons" style="margin-top: var(--neo-spacing-unit);"><button id="clearRecipientsBtn" class="neo-button neo-button-danger">🗑️ Clear All Recipients</button></div>
+                </div>
+            </div>
+
+            <div id="send" class="neo-content-pane">
+                <div class="neo-card">
+                    <h2><span class="section-icon">🕹️</span>Send Controls</h2>
+                    <p style="font-size:0.85em; color: var(--neo-text-tertiary); margin-bottom:10px; text-align:center;">
+                        Uses Gmail Email and App Password from <strong class="highlight" style="cursor:pointer;" onclick="document.querySelector('.neo-nav-button[data-section=\'settings\']').click()">⚙️ Settings</strong>.
+                    </p>
+                    <div class="action-buttons" style="justify-content: center; margin-bottom: var(--neo-spacing-unit);"><button id="sendEmailsBtn" class="neo-button neo-button-success" style="font-size: 1.1em; padding: 12px 25px;">🚀 INITIATE SEND</button></div>
+                </div>
+                <div class="status-section">
+                    <h2><span class="section-icon">📊</span>Live Progress</h2>
+                    <div class="status-message info" id="statusMessage" style="display:block;">READY TO SEND.</div>
+                    <div class="progress-bar-container"><div class="progress-bar" id="progressBar" style="width: 0%;">0%</div></div>
+                </div>
+                <div class="status-section" style="flex-grow: 1; display: flex; flex-direction: column;">
+                    <h2><span class="section-icon">📝</span>Results Log</h2>
+                    <pre id="resultsLog" class="results-log"></pre>
+                    <div class="summary-message" id="summaryMessage">📊 Summary: 0 successful, 0 failed out of 0 total</div>
+                </div>
+            </div>
+
+            <div id="massGo" class="neo-content-pane">
+                <div class="form-section">
+                    <h2><span class="section-icon">⚙️</span>MassGo Campaign Configuration</h2>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="massGoCampaignSenderName">CAMPAIGN SENDER NAME:</label>
+                            <input type="text" id="massGoCampaignSenderName" placeholder="E.g., Support Team" value="Foundss Mass Campaign">
+                        </div>
+                        <div class="input-group">
+                            <label for="massGoEmailSubject">CAMPAIGN EMAIL SUBJECT:</label>
+                            <input type="text" id="massGoEmailSubject" placeholder="MassGo Campaign Subject" value="Important Update for You">
+                        </div>
+                    </div>
+                    
+                    <!-- NEW CONTROLS START -->
+                    <h3 style="font-size: 1.1em; font-weight: 600; margin-top: var(--neo-spacing-unit); padding-top: var(--neo-spacing-unit); border-top: var(--neo-border-thickness) dashed var(--neo-bg-alt);">Advanced Controls</h3>
+                    <div class="form-row" style="margin-top: 15px;">
+                        <div class="input-group">
+                            <label for="massGoEmailsPerAccount">Max Emails Per Sender Account:
+                                <span class="tooltip" tabindex="0"> 
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltiptext">The maximum number of emails to send from a single Gmail account before switching to the next one. Gmail's daily limit is ~500. A lower number is safer.</span>
+                                </span>
+                            </label>
+                            <input type="number" id="massGoEmailsPerAccount" value="480" min="1" max="500">
+                        </div>
+                        <div class="input-group">
+                            <label for="massGoDelayBetweenEmails">Delay Between Emails (sec):
+                                <span class="tooltip" tabindex="0"> 
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltiptext">The pause in seconds between sending each individual email. Helps to avoid rate limiting. Recommended: 0.5 - 2 seconds.</span>
+                                </span>
+                            </label>
+                            <input type="number" id="massGoDelayBetweenEmails" value="0.75" min="0.1" step="0.1">
+                        </div>
+                    </div>
+                    <div class="form-row" style="margin-top: var(--neo-spacing-unit);">
+                        <div class="input-group">
+                            <label for="massGoDelayBetweenSenders">Delay Between Senders (sec):
+                                <span class="tooltip" tabindex="0"> 
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltiptext">The longer pause in seconds when switching from one sender account to the next. Recommended: 5 - 15 seconds.</span>
+                                </span>
+                            </label>
+                            <input type="number" id="massGoDelayBetweenSenders" value="5" min="0" step="1">
+                        </div>
+                        <div class="input-group" style="flex-direction: column; justify-content: center; align-items: flex-start; gap: 15px; padding-top: 15px;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" id="massGoShuffleRecipients" style="width:auto; height:auto; transform: scale(1.2);">
+                                <label for="massGoShuffleRecipients" style="margin-bottom: 0; font-weight: 600; cursor:pointer;">Shuffle Recipient List</label>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" id="massGoSkipPreflight" style="width:auto; height:auto; transform: scale(1.2);">
+                                <label for="massGoSkipPreflight" style="margin-bottom: 0; font-weight: 600; cursor:pointer;">Skip Auth Check (Risky)</label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- NEW CONTROLS END -->
+
+                    <div class="form-row" style="margin-top: var(--neo-spacing-unit);">
+                        <div class="input-group credential-upload-group">
+                            <label for="massGoAppPasswordsFileBtn">UPLOAD GMAIL APP PASSWORDS LIST (.TXT):
+                                <span class="tooltip" tabindex="0"> 
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltiptext">One app password per line. Must correspond line-by-line with the Sender Emails List.</span>
+                                </span>
+                            </label>
+                            <button id="massGoAppPasswordsFileBtn" class="neo-button neo-button-warning">🔑 Upload Passwords</button>
+                            <div id="massGoAppPasswordsCount" class="credential-count" style="display: none;">0 passwords loaded.</div>
+                        </div>
+                        <div class="input-group credential-upload-group">
+                            <label for="massGoSenderEmailsFileBtn">UPLOAD SENDER EMAILS LIST (.TXT):
+                                 <span class="tooltip" tabindex="0"> 
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltiptext">One Gmail address per line. Must correspond line-by-line with the App Passwords List.</span>
+                                </span>
+                            </label>
+                            <button id="massGoSenderEmailsFileBtn" class="neo-button neo-button-warning">📧 Upload Emails</button>
+                            <div id="massGoSenderEmailsCount" class="credential-count" style="display: none;">0 emails loaded.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section" style="flex-grow: 1; display: flex; flex-direction: column;">
+                    <h2><span class="section-icon">✍️</span>MassGo Email Content</h2>
+                    <div class="editor-wrapper" style="flex-grow: 1; display: flex; flex-direction: column;">
+                        <div id="massGoEditor">
+                            <p>Dear Valued Recipient,</p><p><br></p>
+                            <p>This is an important message from our MassGo campaign system. We're reaching out with updates and information we believe you'll find useful.</p>
+                            <p><br></p><p>Thank you for your attention.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2><span class="section-icon">📎</span>MassGo Attachments</h2>
+                    <input type="file" id="massGoAttachmentsInput" multiple style="display: none;">
+                    <div class="drop-zone" id="massGoDropZone">
+                        <div class="drop-zone-content"><div class="drop-zone-icon">📤</div><h4>Drop files here or click to browse</h4><p>Supports all file types</p></div>
+                    </div>
+                    <div class="attachment-list" id="massGoAttachmentsList"><p class="no-items-message">No files attached yet for MassGo.</p></div>
+                </div>
+                
+                <div class="recipients-section">
+                    <h2><span class="section-icon">🎯</span>MassGo Recipients</h2>
+                    <div class="action-buttons" style="margin-bottom: var(--neo-spacing-unit); justify-content: flex-start;">
+                        <button id="massGoTransferRecipientsBtn" class="neo-button neo-button-primary">➡️ Transfer from Main List</button>
+                    </div>
+                    <div class="recipients-tabs" id="massGoRecipientsTabs">
+                        <button class="tab-btn active" data-tab-content="massGo-manual-entry">Manual Entry</button>
+                        <button class="tab-btn" data-tab-content="massGo-file-upload">File Upload</button>
+                    </div>
+                    <div id="massGo-manual-entry" class="tab-content-inner active">
+                        <div class="input-group">
+                            <label for="massGoRecipientsManual">Enter email addresses (one per line or comma/semicolon/space-separated):</label>
+                            <textarea id="massGoRecipientsManual" rows="5" placeholder="user1@example.com, user2@example.com..."></textarea>
+                        </div>
+                        <div class="action-buttons" style="margin-top: var(--neo-spacing-unit);"><button id="addMassGoManualEmailsBtn" class="neo-button neo-button-success">➕ Add These Emails (MassGo)</button></div>
+                    </div>
+                    <div id="massGo-file-upload" class="tab-content-inner">
+                        <p style="font-size: 0.9em; color: var(--neo-text-secondary); text-align: center; margin-bottom: var(--neo-spacing-unit);">Upload a .TXT or .CSV file for MassGo recipients.</p>
+                        <div class="action-buttons" style="margin-top: 0; justify-content: center;">
+                            <button id="loadMassGoTxtBtn" class="neo-button neo-button-warning">📄 Load from TXT (MassGo)</button>
+                            <button id="loadMassGoCsvBtn" class="neo-button neo-button-purple">📊 Load from CSV (MassGo)</button>
+                        </div>
+                    </div>
+                    <div class="email-count" id="massGoEmailCount" style="display: none;"><span id="massGoRecipientsCount">0</span> MassGo recipients ready</div>
+                </div>
+                 <div class="recipients-section" style="flex-grow: 1; display: flex; flex-direction: column;">
+                    <h2><span class="section-icon">📋</span>Current MassGo Recipients List</h2>
+                    <div class="recipients-list-display" id="massGoRecipientsList"><p class="no-items-message">No MassGo recipients added yet.</p></div>
+                    <div class="action-buttons" style="margin-top: var(--neo-spacing-unit);"><button id="clearMassGoRecipientsBtn" class="neo-button neo-button-danger">🗑️ Clear All MassGo Recipients</button></div>
+                </div>
+
+                <div class="neo-card">
+                    <h2><span class="section-icon">🕹️</span>MassGo Send Controls</h2>
+                    <div class="action-buttons" style="justify-content: center; margin-bottom: var(--neo-spacing-unit);">
+                        <button id="initiateMassGoSendBtn" class="neo-button neo-button-teal" style="font-size: 1.1em; padding: 12px 25px;">🚀 INITIATE MASSGO SEND</button>
+                    </div>
+                </div>
+                <div class="status-section">
+                    <h2><span class="section-icon">📊</span>MassGo Live Progress</h2>
+                    <div class="status-message info" id="massGoStatusMessage" style="display:block;">MASSGO READY.</div>
+                    <div class="progress-bar-container"><div class="progress-bar" id="massGoProgressBar" style="width: 0%; background-color: var(--neo-accent-teal);">0%</div></div>
+                </div>
+                <div class="status-section" style="flex-grow: 1; display: flex; flex-direction: column;">
+                    <h2><span class="section-icon">📝</span>MassGo Results Log</h2>
+                    <pre id="massGoResultsLog" class="results-log"></pre>
+                    <div class="summary-message" id="massGoSummaryMessage">📊 MassGo Summary: 0 successful, 0 failed out of 0 total attempts.</div>
+                </div>
+            </div>
+
+            <div id="emailExtractor" class="neo-content-pane">
+                <div class="tool-section">
+                    <h2><span class="section-icon">✂️</span>Email Extractor</h2>
+                    <p style="margin-bottom: var(--neo-spacing-unit); font-size: 0.9em; color: var(--neo-text-secondary);">Paste any block of text below, and we'll pull out the email addresses for you.</p>
+                    <div class="input-area"><div class="area-header">Input Text:</div><textarea id="textToExtractEmails" rows="8" placeholder="Paste text containing email addresses here... example@domain.com, another.email@sub.example.net etc."></textarea></div>
+                    <div class="action-buttons" style="margin-top: 0; margin-bottom: var(--neo-spacing-unit);"><button id="extractEmailsBtn" class="neo-button neo-button-orange">✨ Extract Emails</button></div>
+                    <div class="output-area">
+                        <div class="area-header">Extracted Emails (Unique):<span id="extractedEmailsCountBadge" class="count-badge" style="display:none;">0</span></div>
+                        <div id="extractedEmailsOutput">No emails extracted yet.</div>
+                        <div class="output-actions"><button id="copyExtractedEmailsBtn" class="neo-button copy-button" title="Copy Extracted Emails" style="display:none;">📋 Copy Emails</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dorkGenerator" class="neo-content-pane">
+                 <div class="tool-section">
+                    <h2><span class="section-icon">🔍</span>Google Dork Generator (for Email Discovery)</h2>
+                    <p style="margin-bottom: var(--neo-spacing-unit); font-size: 0.9em; color: var(--neo-text-secondary);">Generate Google search queries (dorks) to find publicly listed email addresses. Use responsibly and ethically.</p>
+                    <div class="input-area">
+                        <div class="area-header">Dork Criteria:</div>
+                        <div class="dork-options">
+                            <div class="input-group"><label for="dorkKeywords">Keywords (e.g., "marketing managers San Francisco"):</label><input type="text" id="dorkKeywords" placeholder="Enter keywords"></div>
+                            <div class="input-group"><label for="dorkSite">Specific Site (e.g., linkedin.com/company/):</label><input type="text" id="dorkSite" placeholder="Optional: example.com"></div>
+                            <div class="input-group"><label for="dorkFiletype">Filetype (e.g., xls, pdf):</label><select id="dorkFiletype" class="neo-select"><option value="">Any</option><option value="xls">XLS</option><option value="xlsx">XLSX</option><option value="csv">CSV</option><option value="pdf">PDF</option><option value="doc">DOC</option><option value="docx">DOCX</option><option value="txt">TXT</option><option value="ppt">PPT</option><option value="pptx">PPTX</option></select></div>
+                            <div class="input-group"><label for="dorkIntext">Specific Text in Page (e.g., "@company.com"):</label><input type="text" id="dorkIntext" placeholder="Optional: e.g., @company.com, contact"></div>
+                            <div class="input-group"><label for="dorkIntitle">Text in Title (e.g., "contact list"):</label><input type="text" id="dorkIntitle" placeholder="Optional: e.g., staff directory"></div>
+                            <div class="input-group"><label for="dorkEmailProvider">Email Provider (e.g., gmail.com):</label><input type="text" id="dorkEmailProvider" placeholder="Optional: e.g., gmail.com"></div>
+                        </div>
+                    </div>
+                    <div class="action-buttons" style="margin-top: 0; margin-bottom: var(--neo-spacing-unit);"><button id="generateDorkBtn" class="neo-button neo-button-purple">💡 Generate Dork</button></div>
+                    <div class="output-area">
+                        <div class="area-header">Generated Dork (Copy & Paste into Google):</div>
+                        <div id="generatedDorkOutput">Dork will appear here.</div>
+                        <div class="output-actions"><button id="copyDorkBtn" class="neo-button copy-button" title="Copy Dork" style="display:none;">📋 Copy Dork</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="settings" class="neo-content-pane">
+                <div class="settings-section">
+                    <h2><span class="section-icon">🔑</span>Primary Gmail & AI Configuration</h2>
+                     <p style="margin-bottom: var(--neo-spacing-unit); font-size: 0.9em; color: var(--neo-text-secondary);">
+                        Manage your primary Gmail account (for the `Send & Monitor` tab) and your Google AI Studio API key. These are stored locally in your browser.
+                    </p>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="settingsSenderEmail">YOUR GMAIL EMAIL (Primary Account):</label>
+                            <input type="email" id="settingsSenderEmail" placeholder="your_primary_email@gmail.com">
+                        </div>
+                        <div class="input-group">
+                             <label for="settingsSenderPassword">GMAIL APP PASSWORD (Primary Account):
+                                <span class="tooltip" tabindex="0"> 
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltiptext">Use a 16-character App Password from your Google Account security settings. This is NOT your regular Gmail password. See the 'How To Use' guide for details.</span>
+                                </span>
+                            </label>
+                            <input type="password" id="settingsSenderPassword" placeholder="16-character app password">
+                        </div>
+                    </div>
+                     <div class="action-buttons" style="margin-top:var(--neo-spacing-unit); margin-bottom:calc(var(--neo-spacing-unit)*1.5);"><button id="saveGmailCredentialsBtn" class="neo-button neo-button-success">💾 Save Gmail Credentials</button></div>
+                    <hr style="border:none; border-top: var(--neo-border-thickness) dashed var(--neo-bg-alt); margin: var(--neo-spacing-unit) 0;">
+                    <div class="input-group" style="margin-bottom:var(--neo-spacing-unit); margin-top:calc(var(--neo-spacing-unit)*0.5);">
+                        <label for="googleAiStudioApiKey">GOOGLE AI STUDIO API KEY:
+                            <span class="tooltip" tabindex="0"> 
+                                <span class="tooltip-icon">?</span>
+                                <span class="tooltiptext">Get your free API Key from Google AI Studio. Required for the ✨ AI Write Assistant feature.</span>
+                            </span>
+                        </label>
+                        <input type="password" id="googleAiStudioApiKey" placeholder="Enter your Google AI Studio API Key">
+                    </div>
+                    <div class="action-buttons"><button id="saveGoogleAiStudioApiKeyBtn" class="neo-button neo-button-indigo">💾 Save AI Studio Key</button></div>
+                </div>
+
+                <div class="settings-section">
+                    <h2><span class="section-icon">🎨</span>Theme Selection</h2>
+                    <p style="margin-bottom: var(--neo-spacing-unit); font-size: 0.9em; color: var(--neo-text-secondary);">Choose your preferred look and feel for the dashboard. Your selection is saved locally.</p>
+                    <div class="input-group">
+                        <label for="themeSelectorDropdown">SELECT THEME:</label>
+                        <select id="themeSelectorDropdown" class="neo-select">
+                            <option value="default">Default Light</option>
+                            <option value="dark-mode">Dark Mode</option>
+                            <option value="midnight-blue">Midnight Blue</option>
+                            <option value="ocean-breeze">Ocean Breeze</option>
+                            <option value="forest-green">Forest Green</option>
+                            <option value="royal-purple">Royal Purple</option>
+                            <option value="sunset-orange">Sunset Orange</option>
+                            <option value="monochrome-gray">Monochrome Gray</option>
+                            <option value="cherry-blossom">Cherry Blossom</option>
+                            <option value="desert-sand">Desert Sand</option>
+                            <option value="minty-fresh">Minty Fresh</option>
+                        </select>
+                    </div>
+                    <div class="action-buttons" style="margin-top:var(--neo-spacing-unit);"><button id="saveThemeBtn" class="neo-button neo-button-primary">💾 Apply & Save Theme</button></div>
+                </div>
+            </div>
+
+            <div id="howToUse" class="neo-content-pane">
+                <div class="how-to-use-section">
+                    <h2><span class="section-icon">📘</span>Getting Started with Foundss Mail NeoPro</h2>
+                    <p>Welcome! This guide will help you get the most out of the Foundss Mail NeoPro dashboard.</p>
+                    <h3><span class="section-icon">⚙️</span>1. Initial Setup (Crucial!)</h3>
+                    <ol>
+                        <li>Navigate to the <span class="highlight" style="cursor:pointer;" onclick="document.querySelector('.neo-nav-button[data-section=\'settings\']').click()">⚙️ Settings</span> tab. This is where you configure the app.</li>
+                        <li><strong>Primary Gmail Account:</strong> (For the single-send `Send & Monitor` tab)
+                            <ul>
+                                <li>Enter "Your Gmail Email".</li>
+                                <li>Generate and enter the "Gmail App Password". <strong>This is NOT your regular password.</strong>
+                                    <ol type="a">
+                                        <li>Go to your Google Account: <a href="https://myaccount.google.com/" target="_blank" class="neo-link">myaccount.google.com</a>.</li>
+                                        <li>Navigate to the <span class="highlight">Security</span> section.</li>
+                                        <li>Ensure <span class="highlight">2-Step Verification</span> is turned <strong>ON</strong>. You cannot create App Passwords without it.</li>
+                                        <li>Find and click on <span class="highlight">App passwords</span> (you may need to search for it).</li>
+                                        <li>Select app: <span class="highlight">Mail</span>. Select device: <span class="highlight">Other (Custom name)</span>.</li>
+                                        <li>Name it something memorable (e.g., "FoundssMailNeoPro") and click <span class="highlight">Generate</span>.</li>
+                                        <li>Copy the <span class="highlight">16-character password</span> shown (without spaces) and paste it into the settings field.</li>
+                                    </ol>
+                                </li>
+                                 <li>Click <span class="highlight">💾 Save Gmail Credentials</span>. These are stored securely in your local browser storage.</li>
+                            </ul>
+                        </li>
+                         <li><strong>Google AI Studio API Key:</strong> (For AI features)
+                            <ul>
+                                <li>Get a free API Key from <a href="https://aistudio.google.com/app/apikey" target="_blank" class="neo-link">Google AI Studio</a>.</li>
+                                <li>Paste the key into the "Google AI Studio API Key" field.</li>
+                                <li>Click <span class="highlight">💾 Save AI Studio Key</span>. This is also stored locally.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    <p><strong>Important:</strong> Store your App Passwords securely. Google only shows them once upon creation.</p>
+
+                    <h3><span class="section-icon">✏️</span>2. Composing and Sending (Single Account)</h3>
+                    <ul>
+                        <li>Go to the <span class="highlight">Compose</span> tab. Fill in your "Display Name" and "Subject". The 'From' email is the one you saved in Settings.</li>
+                        <li>Write your email content in the rich text editor. Click <span class="highlight">✨ AI Write Assistant</span> for help drafting or refining your message.</li>
+                        <li>Go to the <span class="highlight">Recipients</span> tab to add email addresses manually or by uploading a file.</li>
+                        <li>When ready, go to the <span class="highlight">Send & Monitor</span> tab and click <span class="highlight">🚀 INITIATE SEND</span>. Watch the progress in the log.</li>
+                    </ul>
+
+                    <h3><span class="section-icon">⚡</span>3. Using the MassGo Campaigner</h3>
+                    <p>MassGo is for sending a campaign from <span class="highlight">multiple Gmail accounts</span> to a large list of recipients, cycling through senders to respect sending limits.</p>
+                    <ul>
+                        <li><strong>Configuration:</strong> In the <span class="highlight">MassGo</span> tab, provide a campaign name and subject.</li>
+                        <li><strong>Advanced Controls:</strong> Set your desired limits and delays for the campaign (e.g., max emails per account, time between sends).</li>
+                        <li><strong>Upload Credentials:</strong> You MUST upload two separate <code>.txt</code> files:
+                            <ul>
+                                <li>One file with a list of sender Gmail addresses (one per line).</li>
+                                <li>Another file with the corresponding App Passwords (one per line).</li>
+                                <li>The lists <span class="highlight">must match line-for-line</span> (e.g., line 1 of emails uses line 1 of passwords).</li>
+                            </ul>
+                        </li>
+                        <li><strong>Content, Attachments, Recipients:</strong> Add your content, attachments, and the list of recipients for the MassGo campaign, similar to a regular send.</li>
+                        <li><strong>Initiate:</strong> Click <span class="highlight">🚀 INITIATE MASSGO SEND</span>. The system will first test all sender credentials (unless skipped), then begin the campaign using the valid ones.</li>
+                    </ul>
+
+                    <h3><span class="section-icon">💡</span>4. Tips & Troubleshooting</h3>
+                    <ul>
+                        <li><strong>"Authentication Failed":</strong> This almost always means you are using your regular password instead of a 16-character App Password, or 2-Step Verification is off. Re-do the App Password steps carefully.</li>
+                        <li><strong>Local Storage:</strong> Credentials and settings are stored in your browser. Clearing your browser's site data for this page (usually `127.0.0.1:5000`) will erase them.</li>
+                        <li><strong>Gmail Sending Limits:</strong> Free Gmail accounts can send ~100-500 emails per day. MassGo helps by cycling accounts, but it does not bypass these fundamental limits.</li>
+                        <li><strong>AI Model Errors:</strong> If you see "model not found" or "permission" errors from the AI, your API key might not have access to the `gemini-1.5-flash-latest` model. Check your Google AI Studio project for available models.</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="aiWriterModal" class="ai-modal-base">
+        <div class="ai-modal-content">
+            <h3><span class="section-icon" style="font-size:1.2em;">✨</span>AI Write Assistant</h3>
+            <div class="input-group">
+                <label for="aiWriterPrompt">Enter your prompt (e.g., "Write a polite follow-up email for a sales lead", "Make this email more professional: [paste email]"):</label>
+                <textarea id="aiWriterPrompt" rows="5" placeholder="Describe what you want the AI to write or help with..."></textarea>
+            </div>
+            <div id="aiWriterStatus" class="status-message info" style="display:none; font-size:0.9em; margin-bottom:0;">Working...</div>
+            <div class="ai-modal-actions">
+                <button id="aiGenerateBtn" class="neo-button neo-button-indigo">🤖 Generate</button>
+                <button id="aiInsertBtn" class="neo-button neo-button-success" style="display:none;">📝 Insert into Editor</button>
+                <button id="aiCloseModalBtn" class="neo-button neo-button-danger">❌ Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="neo-toast-container"></div>
+
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        try {
+            // --- ELEMENT SELECTORS ---
+            const startupOverlay = document.getElementById('startup-overlay'), internetIssueMessage = document.getElementById('internet-issue-message'), welcomeMessage = document.getElementById('welcome-message'), initialLoader = document.getElementById('initial-loader'), retryConnectionBtn = document.getElementById('retry-connection-btn'), proceedToDashboardBtn = document.getElementById('proceed-to-dashboard-btn'), neoDashboardContainer = document.querySelector('.neo-dashboard-container');
+            const neoNavButtons = document.querySelectorAll('.neo-nav-button'), neoContentPanes = document.querySelectorAll('.neo-content-pane'), currentSectionTitleEl = document.getElementById('current-section-title');
+            const senderNameInput = document.getElementById('senderName'), emailSubjectInput = document.getElementById('emailSubject'), attachmentsInput = document.getElementById('attachments'), dropZone = document.getElementById('dropZone'), attachmentsListDiv = document.getElementById('attachmentsList'), aiWriteAssistantBtn = document.getElementById('aiWriteAssistantBtn');
+            const recipientsTabButtons = document.querySelectorAll('#recipients .recipients-tabs .tab-btn'), recipientsTabContents = document.querySelectorAll('#recipients .tab-content-inner'), recipientsManualTextarea = document.getElementById('recipientsManual'), addManualEmailsBtn = document.getElementById('addManualEmailsBtn'), loadTxtBtn = document.getElementById('loadTxtBtn'), loadCsvBtn = document.getElementById('loadCsvBtn'), recipientsListDiv = document.getElementById('recipientsList'), recipientsCountSpan = document.getElementById('recipientsCount'), clearRecipientsBtn = document.getElementById('clearRecipientsBtn'), emailCountBadge = document.getElementById('emailCount');
+            const sendEmailsBtn = document.getElementById('sendEmailsBtn'), statusMessageDiv = document.getElementById('statusMessage'), progressBar = document.getElementById('progressBar'), resultsLogPre = document.getElementById('resultsLog'), summaryMessageDiv = document.getElementById('summaryMessage');
+            const massGoCampaignSenderNameInput = document.getElementById('massGoCampaignSenderName'), massGoEmailSubjectInput = document.getElementById('massGoEmailSubject'), massGoAppPasswordsFileBtn = document.getElementById('massGoAppPasswordsFileBtn'), massGoAppPasswordsCountDiv = document.getElementById('massGoAppPasswordsCount'), massGoSenderEmailsFileBtn = document.getElementById('massGoSenderEmailsFileBtn'), massGoSenderEmailsCountDiv = document.getElementById('massGoSenderEmailsCount'), massGoAttachmentsInput = document.getElementById('massGoAttachmentsInput'), massGoDropZone = document.getElementById('massGoDropZone'), massGoAttachmentsListDiv = document.getElementById('massGoAttachmentsList'), massGoTransferRecipientsBtn = document.getElementById('massGoTransferRecipientsBtn'), massGoRecipientsTabButtons = document.querySelectorAll('#massGoRecipientsTabs .tab-btn'), massGoRecipientsTabContents = document.querySelectorAll('#massGo .recipients-section .tab-content-inner'), massGoRecipientsManualTextarea = document.getElementById('massGoRecipientsManual'), addMassGoManualEmailsBtn = document.getElementById('addMassGoManualEmailsBtn'), loadMassGoTxtBtn = document.getElementById('loadMassGoTxtBtn'), loadMassGoCsvBtn = document.getElementById('loadMassGoCsvBtn'), massGoRecipientsListDiv = document.getElementById('massGoRecipientsList'), massGoRecipientsCountSpan = document.getElementById('massGoRecipientsCount'), clearMassGoRecipientsBtn = document.getElementById('clearMassGoRecipientsBtn'), massGoEmailCountBadge = document.getElementById('massGoEmailCount'), initiateMassGoSendBtn = document.getElementById('initiateMassGoSendBtn'), massGoStatusMessageDiv = document.getElementById('massGoStatusMessage'), massGoProgressBar = document.getElementById('massGoProgressBar'), massGoResultsLogPre = document.getElementById('massGoResultsLog'), massGoSummaryMessageDiv = document.getElementById('massGoSummaryMessage');
+            const textToExtractEmails = document.getElementById('textToExtractEmails'), extractEmailsBtn = document.getElementById('extractEmailsBtn'), extractedEmailsOutput = document.getElementById('extractedEmailsOutput'), copyExtractedEmailsBtn = document.getElementById('copyExtractedEmailsBtn'), extractedEmailsCountBadge = document.getElementById('extractedEmailsCountBadge');
+            const dorkKeywordsInput = document.getElementById('dorkKeywords'), dorkSiteInput = document.getElementById('dorkSite'), dorkFiletypeSelect = document.getElementById('dorkFiletype'), dorkIntextInput = document.getElementById('dorkIntext'), dorkIntitleInput = document.getElementById('dorkIntitle'), dorkEmailProviderInput = document.getElementById('dorkEmailProvider'), generateDorkBtn = document.getElementById('generateDorkBtn'), generatedDorkOutput = document.getElementById('generatedDorkOutput'), copyDorkBtn = document.getElementById('copyDorkBtn');
+            const settingsSenderEmailInput = document.getElementById('settingsSenderEmail'), settingsSenderPasswordInput = document.getElementById('settingsSenderPassword'), saveGmailCredentialsBtn = document.getElementById('saveGmailCredentialsBtn'), googleAiStudioApiKeyInput = document.getElementById('googleAiStudioApiKey'), saveGoogleAiStudioApiKeyBtn = document.getElementById('saveGoogleAiStudioApiKeyBtn'), themeSelectorDropdown = document.getElementById('themeSelectorDropdown'), saveThemeBtn = document.getElementById('saveThemeBtn');
+            const aiWriterModal = document.getElementById('aiWriterModal'), aiWriterPrompt = document.getElementById('aiWriterPrompt'), aiWriterStatus = document.getElementById('aiWriterStatus'), aiGenerateBtn = document.getElementById('aiGenerateBtn'), aiInsertBtn = document.getElementById('aiInsertBtn'), aiCloseModalBtn = document.getElementById('aiCloseModalBtn');
+            
+            // --- STATE VARIABLES ---
+            let selectedFiles = [], recipients = [], sendingActive = false;
+            let massGoAppPasswords = [], massGoSenderEmails = [], massGoSelectedFiles = [], massGoRecipients = [], massGoSendingActive = false;
+            let aiGeneratedTextContent = "";
+
+            // --- QUILL INITIALIZATION ---
+            const quillToolbarOptions = [[{ 'header': [1, 2, 3, 4, 5, 6, false] }, { 'font': [] }], [{ 'size': ['small', false, 'large', 'huge'] }], ['bold', 'italic', 'underline', 'strike'], [{ 'color': [] }, { 'background': [] }], [{ 'script': 'sub'}, { 'script': 'super' }], ['blockquote', 'code-block'], [{ 'list': 'ordered'}, { 'list': 'bullet' }, { 'indent': '-1'}, { 'indent': '+1' }], [{ 'align': [] }], ['link', 'image'], ['clean']];
+            const quill = new Quill('#editor', { theme: 'snow', placeholder: 'Craft your compelling message here!', modules: { toolbar: quillToolbarOptions } });
+            const massGoQuill = new Quill('#massGoEditor', { theme: 'snow', placeholder: 'Craft your MassGo campaign message here!', modules: { toolbar: quillToolbarOptions } });
+            
+            // --- HELPER & UTILITY FUNCTIONS ---
+            const showFeedback = (message, type = 'info', duration = 3500) => {
+                const container = document.getElementById('neo-toast-container');
+                if (!container) return;
+                const toast = document.createElement('div');
+                toast.className = `neo-toast ${type}`;
+                toast.textContent = message;
+                container.appendChild(toast);
+                requestAnimationFrame(() => { requestAnimationFrame(() => toast.classList.add('show')); });
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    toast.addEventListener('transitionend', () => toast.remove(), { once: true });
+                }, duration);
+            };
+            const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim());
+            const formatFileSize = (bytes) => { if (bytes === 0) return '0 B'; const k = 1024; const sizes = ['B', 'KB', 'MB', 'GB', 'TB']; const i = Math.floor(Math.log(bytes) / Math.log(k)); return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`; };
+            const copyToClipboardHandler = (textProviderFunc, buttonElement, successMessage) => {
+                const textToCopy = textProviderFunc();
+                if (!textToCopy || textToCopy.trim() === "" || textToCopy.startsWith("No ") || textToCopy.startsWith("Dork will") || textToCopy.startsWith("Please paste")) { showFeedback('Nothing to copy yet.', 'info'); return; }
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    const originalText = buttonElement.innerHTML, originalClass = buttonElement.className;
+                    buttonElement.innerHTML = '✅ Copied!'; buttonElement.classList.add('copied'); buttonElement.disabled = true;
+                    setTimeout(() => { buttonElement.innerHTML = originalText; buttonElement.className = originalClass; buttonElement.disabled = false; }, 2000);
+                    showFeedback(successMessage || 'Content copied!', 'success');
+                }).catch(err => { showFeedback('Failed to copy.', 'error'); console.error("Copy error:", err);});
+            };
+            const updateStatus = (div, msg, type) => { if (div) { div.textContent = msg; div.className = 'status-message'; div.classList.add(type); div.style.display = 'block'; } };
+            const updateProgressBar = (bar, progress) => { if (bar) { const p = Math.max(0, Math.min(100, Math.round(progress))); bar.style.width = `${p}%`; bar.textContent = `${p}%`; } };
+            const logToPanel = (pre, message, type) => { if (pre) { const span = document.createElement('span'); span.className = type; span.textContent = message; pre.appendChild(span); pre.appendChild(document.createTextNode('\n')); pre.scrollTop = pre.scrollHeight; } };
+            const updateSummary = (div, success, failed, total, processed) => { if (div) { let text = `📊 Summary: ${success} successful, ${failed} failed`; if (processed !== undefined) { text += ` out of ${processed} attempted`; if (processed < total) text += ` (from a list of ${total}).`; } else { text += ` out of ${total} total.`; } div.textContent = text; } };
+            const shuffleArray = (array) => { for (let i = array.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [array[i], array[j]] = [array[j], array[i]]; } return array; };
+
+            // --- STARTUP LOGIC ---
+            async function checkInternetConnection() {
+                if (!navigator.onLine) return false;
+                try {
+                    await fetch('https://1.1.1.1/cdn-cgi/trace?_=', { method: 'GET', mode: 'no-cors', cache: 'no-store' });
+                    return true;
+                } catch (error) { return false; }
+            }
+            async function initializeAppStartup() {
+                initialLoader.style.display = 'block'; internetIssueMessage.style.display = 'none'; welcomeMessage.style.display = 'none';
+                loadAndApplySavedTheme();
+                const isOnline = await checkInternetConnection();
+                initialLoader.style.display = 'none';
+                if (isOnline) { welcomeMessage.style.display = 'block'; } else { internetIssueMessage.style.display = 'block'; }
+                startupOverlay.style.display = 'flex';
+            }
+            retryConnectionBtn.addEventListener('click', initializeAppStartup);
+            proceedToDashboardBtn.addEventListener('click', () => {
+                startupOverlay.style.display = 'none';
+                neoDashboardContainer.classList.add('visible');
+                document.body.style.overflow = 'auto';
+                loadStoredSettings();
+                ['attachmentsList', 'recipientsList', 'massGoAttachmentsList', 'massGoRecipientsList'].forEach(id => document.getElementById(id).dispatchEvent(new Event('render')));
+            });
+
+            // --- THEME & SETTINGS MANAGEMENT ---
+            const THEME_CLASSES = ["dark-mode", "ocean-breeze", "forest-green", "royal-purple", "sunset-orange", "monochrome-gray", "cherry-blossom", "desert-sand", "midnight-blue", "minty-fresh"];
+            function applyTheme(themeName) { THEME_CLASSES.forEach(cls => document.body.classList.remove(`theme-${cls}`)); if (themeName && themeName !== 'default') { document.body.classList.add(`theme-${themeName}`); } }
+            function loadAndApplySavedTheme() { const savedTheme = localStorage.getItem('foundssNeoTheme_v2') || 'default'; applyTheme(savedTheme); themeSelectorDropdown.value = savedTheme; }
+            function loadStoredSettings() { settingsSenderEmailInput.value = localStorage.getItem('foundssGmailUser_v2') || ''; settingsSenderPasswordInput.value = localStorage.getItem('foundssGmailPass_v2') || ''; googleAiStudioApiKeyInput.value = localStorage.getItem('foundssAiApiKey_v2') || ''; }
+            saveGmailCredentialsBtn.addEventListener('click', () => {
+                const email = settingsSenderEmailInput.value.trim(), pass = settingsSenderPasswordInput.value.trim();
+                if (email && !isValidEmail(email)) { showFeedback('Invalid Gmail Email format.', 'error'); return; }
+                if (email && pass) { localStorage.setItem('foundssGmailUser_v2', email); localStorage.setItem('foundssGmailPass_v2', pass); showFeedback('Primary Gmail credentials saved locally.', 'success'); }
+                else if (!email && !pass) { localStorage.removeItem('foundssGmailUser_v2'); localStorage.removeItem('foundssGmailPass_v2'); showFeedback('Primary Gmail credentials cleared.', 'info'); }
+                else { showFeedback('Provide both Email and App Password, or leave both empty to clear.', 'warning'); }
+            });
+            saveGoogleAiStudioApiKeyBtn.addEventListener('click', () => { const key = googleAiStudioApiKeyInput.value.trim(); if (key) { localStorage.setItem('foundssAiApiKey_v2', key); showFeedback('Google AI Studio API Key saved.', 'success'); } else { localStorage.removeItem('foundssAiApiKey_v2'); showFeedback('Google AI Studio API Key cleared.', 'info'); } });
+            saveThemeBtn.addEventListener('click', () => { const selectedTheme = themeSelectorDropdown.value; applyTheme(selectedTheme); localStorage.setItem('foundssNeoTheme_v2', selectedTheme); showFeedback(`Theme "${themeSelectorDropdown.options[themeSelectorDropdown.selectedIndex].text}" applied and saved.`, 'success'); });
+
+            // --- UI & NAVIGATION ---
+            neoNavButtons.forEach(button => button.addEventListener('click', () => {
+                const targetSection = button.dataset.section, title = button.dataset.title, icon = button.dataset.icon;
+                neoNavButtons.forEach(btn => { btn.classList.remove('active'); THEME_CLASSES.map(t => `${t.split('-')[1]}-active`).forEach(c => btn.classList.remove(c)); btn.className.split(' ').filter(c => c.endsWith('-active')).forEach(c => btn.classList.remove(c)); });
+                button.classList.add('active', `${targetSection}-active`);
+                neoContentPanes.forEach(pane => pane.classList.toggle('active', pane.id === targetSection));
+                currentSectionTitleEl.innerHTML = `<span class="title-icon">${icon}</span>${title}`;
+            }));
+            const setupTabSystem = (tabButtons, tabContents) => { tabButtons.forEach(button => button.addEventListener('click', () => { const target = button.dataset.tabContent; tabButtons.forEach(b => b.classList.remove('active')); button.classList.add('active'); tabContents.forEach(c => c.classList.toggle('active', c.id === target)); })); };
+            setupTabSystem(recipientsTabButtons, recipientsTabContents);
+            setupTabSystem(massGoRecipientsTabButtons, massGoRecipientsTabContents);
+
+            // --- DYNAMIC LIST RENDERING ---
+            const createListRenderer = (listDiv, dataArray, noItemsMsg, countSpan, badgeDiv) => {
+                listDiv.addEventListener('render', () => {
+                    listDiv.innerHTML = '';
+                    if (dataArray.length === 0) { listDiv.innerHTML = `<p class="no-items-message">${noItemsMsg}</p>`; }
+                    else {
+                        dataArray.forEach((item, index) => {
+                            const isFile = item instanceof File;
+                            const name = isFile ? item.name : item;
+                            const ext = isFile ? name.split('.').pop().toUpperCase().substring(0, 4) || 'FILE' : '📧';
+                            const size = isFile ? formatFileSize(item.size) : '';
+                            const itemDiv = document.createElement('div');
+                            itemDiv.className = isFile ? 'attachment-item' : 'recipients-list-item';
+                            itemDiv.innerHTML = `
+                                <div style="display: flex; align-items: center; gap: 10px; overflow: hidden; flex-grow: 1;">
+                                    ${isFile ? `<div class="file-icon">${ext}</div>` : ''}
+                                    <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                        <span title="${name}">${name}</span>
+                                        ${size ? `<span style="font-size:0.85em; color: var(--neo-text-secondary); margin-left: 5px;">${size}</span>` : ''}
+                                    </div>
+                                </div>
+                                <button class="remove-item-btn neo-button neo-button-danger" data-index="${index}" title="Remove ${name}" style="padding: 3px 8px; font-size: 0.9em; margin-left:10px;">X</button>`;
+                            itemDiv.querySelector('.remove-item-btn').addEventListener('click', () => { dataArray.splice(index, 1); listDiv.dispatchEvent(new Event('render')); });
+                            listDiv.appendChild(itemDiv);
+                        });
+                    }
+                    if (countSpan) countSpan.textContent = dataArray.length;
+                    if (badgeDiv) badgeDiv.style.display = dataArray.length > 0 ? 'inline-block' : 'none';
+                });
+            };
+            createListRenderer(attachmentsListDiv, selectedFiles, "No files attached yet.");
+            createListRenderer(recipientsListDiv, recipients, "No recipients added yet.", recipientsCountSpan, emailCountBadge);
+            createListRenderer(massGoAttachmentsListDiv, massGoSelectedFiles, "No files attached for MassGo.");
+            createListRenderer(massGoRecipientsListDiv, massGoRecipients, "No MassGo recipients added yet.", massGoRecipientsCountSpan, massGoEmailCountBadge);
+
+            // --- FILE & RECIPIENT HANDLING ---
+            const handleFiles = (files, targetArray, listDiv) => { let newCount = 0; [...files].forEach(file => { if (!targetArray.some(f => f.name === file.name && f.size === file.size)) { targetArray.push(file); newCount++; } }); if(newCount > 0) showFeedback(`${newCount} file(s) added.`, 'success'); else if(files.length > 0) showFeedback('File(s) already in list.', 'info'); listDiv.dispatchEvent(new Event('render')); };
+            [dropZone, massGoDropZone].forEach((dz, i) => { if(dz) { dz.addEventListener('click', () => (i === 0 ? attachmentsInput : massGoAttachmentsInput).click()); dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); }); dz.addEventListener('dragleave', () => dz.classList.remove('dragover')); dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('dragover'); handleFiles(e.dataTransfer.files, i === 0 ? selectedFiles : massGoSelectedFiles, i === 0 ? attachmentsListDiv : massGoAttachmentsListDiv); }); } });
+            [attachmentsInput, massGoAttachmentsInput].forEach((input, i) => { if(input) { input.addEventListener('change', (e) => { handleFiles(e.target.files, i === 0 ? selectedFiles : massGoSelectedFiles, i === 0 ? attachmentsListDiv : massGoAttachmentsListDiv); e.target.value = null; }); } });
+            const addManualEmails = (textarea, recipientsArray, listDiv) => { const text = textarea.value.trim(); if (!text) { showFeedback('Please enter email addresses.', 'warning'); return; } const emails = text.split(/[\n,;\s]+/).map(e => e.trim()).filter(Boolean); let added = 0, invalid = 0, dupe = 0; emails.forEach(email => { if (isValidEmail(email)) { if (!recipientsArray.includes(email)) { recipientsArray.push(email); added++; } else { dupe++; } } else { invalid++; } }); let msg = `${added} new email(s) added.`; if (dupe > 0) msg += ` ${dupe} duplicate(s) ignored.`; if (invalid > 0) msg += ` ${invalid} invalid ignored.`; showFeedback(msg, added > 0 ? 'success' : 'info'); if (added > 0) { textarea.value = ''; listDiv.dispatchEvent(new Event('render')); } };
+            const loadRecipientsFromFile = (accept, recipientsArray, listDiv) => { const input = document.createElement('input'); input.type = 'file'; input.accept = accept; input.onchange = async (e) => { const file = e.target.files[0]; if (file) { const text = await file.text(); addManualEmails({value: text}, recipientsArray, listDiv); } }; input.click(); };
+            addManualEmailsBtn.addEventListener('click', () => addManualEmails(recipientsManualTextarea, recipients, recipientsListDiv));
+            addMassGoManualEmailsBtn.addEventListener('click', () => addManualEmails(massGoRecipientsManualTextarea, massGoRecipients, massGoRecipientsListDiv));
+            loadTxtBtn.addEventListener('click', () => loadRecipientsFromFile('.txt', recipients, recipientsListDiv));
+            loadCsvBtn.addEventListener('click', () => loadRecipientsFromFile('.csv', recipients, recipientsListDiv));
+            loadMassGoTxtBtn.addEventListener('click', () => loadRecipientsFromFile('.txt', massGoRecipients, massGoRecipientsListDiv));
+            loadMassGoCsvBtn.addEventListener('click', () => loadRecipientsFromFile('.csv', massGoRecipients, massGoRecipientsListDiv));
+            clearRecipientsBtn.addEventListener('click', () => { if (recipients.length > 0 && confirm('Clear all recipients?')) { recipients = []; recipientsListDiv.dispatchEvent(new Event('render')); showFeedback('Recipients cleared.', 'success'); } });
+            clearMassGoRecipientsBtn.addEventListener('click', () => { if (massGoRecipients.length > 0 && confirm('Clear all MassGo recipients?')) { massGoRecipients = []; massGoRecipientsListDiv.dispatchEvent(new Event('render')); showFeedback('MassGo recipients cleared.', 'success'); } });
+            massGoTransferRecipientsBtn.addEventListener('click', () => { if(recipients.length === 0){ showFeedback('Main list is empty.', 'info'); return; } const initialCount = massGoRecipients.length; massGoRecipients = [...new Set([...massGoRecipients, ...recipients])]; const addedCount = massGoRecipients.length - initialCount; massGoRecipientsListDiv.dispatchEvent(new Event('render')); showFeedback(`${addedCount} unique emails merged.`, 'success'); });
+            
+            // --- MASSGO CREDENTIALS ---
+            const loadCredentialFile = (accept, targetArray, countDiv) => { const input = document.createElement('input'); input.type = 'file'; input.accept = accept; input.onchange = async (e) => { const file = e.target.files[0]; if (file) { const text = await file.text(); targetArray.length = 0; text.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => targetArray.push(l)); countDiv.textContent = `${targetArray.length} loaded.`; countDiv.style.display = 'block'; showFeedback(`${targetArray.length} credentials loaded.`, 'success'); }}; input.click(); };
+            massGoAppPasswordsFileBtn.addEventListener('click', () => loadCredentialFile('.txt', massGoAppPasswords, massGoAppPasswordsCountDiv));
+            massGoSenderEmailsFileBtn.addEventListener('click', () => loadCredentialFile('.txt', massGoSenderEmails, massGoSenderEmailsCountDiv));
+
+            // --- SENDING LOGIC ---
+            async function handleSend(url, formData, startButton, { statusDiv, progressBar: pBar, resultsLog, summaryDiv, totalCount }) {
+                startButton.disabled = true;
+                if (startButton.id.includes("MassGo")) massGoSendingActive = true; else sendingActive = true;
+                updateStatus(statusDiv, 'INITIATING...', 'info'); updateProgressBar(pBar, 0); resultsLog.innerHTML = '';
+                logToPanel(resultsLog, '🚀 Process starting...', 'info');
+                
+                try {
+                    const response = await fetch(url, { method: 'POST', body: formData });
+                    const data = await response.json();
+                    
+                    if (response.ok) {
+                        updateStatus(statusDiv, data.message || 'Process completed.', 'success');
+                        (data.results || []).forEach(r => logToPanel(resultsLog, r, r.startsWith("✅") || r.startsWith("✔️") || r.startsWith("🚀") ? 'success' : (r.startsWith("⚠️") || r.startsWith("⏱️") || r.startsWith("ℹ️") ? 'warning' : 'error')));
+                        updateSummary(summaryDiv, data.successful, data.failed, data.total_recipients_in_list || data.total, data.recipients_processed || data.total);
+                        updateProgressBar(pBar, data.total > 0 ? ((data.recipients_processed || data.successful + data.failed) / (data.total_recipients_in_list || data.total)) * 100 : 100);
+                    } else {
+                        throw new Error(data.message || `Server responded with status ${response.status}`);
+                    }
+                } catch (error) {
+                    updateStatus(statusDiv, `CLIENT/NETWORK ERROR: ${error.message}`, 'error');
+                    logToPanel(resultsLog, `❌ Critical Error: ${error.message}`, 'error');
+                } finally {
+                    startButton.disabled = false;
+                    if (startButton.id.includes("MassGo")) massGoSendingActive = false; else sendingActive = false;
+                    logToPanel(resultsLog, '🏁 Frontend process finished.', 'info');
+                    if(pBar.style.width === '0%') updateProgressBar(pBar, 100);
+                }
+            }
+
+            sendEmailsBtn.addEventListener('click', () => {
+                if (sendingActive) return;
+                const senderEmail = localStorage.getItem('foundssGmailUser_v2'), senderPass = localStorage.getItem('foundssGmailPass_v2');
+                if (!senderEmail || !senderPass) { showFeedback('Primary Gmail credentials not set in Settings.', 'error'); document.querySelector('.neo-nav-button[data-section=\'settings\']').click(); return; }
+                if (!senderNameInput.value.trim() || !emailSubjectInput.value.trim() || quill.getText().trim().length === 0 || recipients.length === 0) { showFeedback('Name, Subject, Body, and Recipients are all required.', 'error'); return; }
+                if (!confirm(`Send email to ${recipients.length} recipient(s) from ${senderEmail}?`)) return;
+
+                const formData = new FormData();
+                formData.append('sender_name', senderNameInput.value.trim());
+                formData.append('sender_email_account', senderEmail);
+                formData.append('sender_app_password', senderPass);
+                formData.append('email_subject', emailSubjectInput.value.trim());
+                formData.append('recipients', recipients.join(','));
+                formData.append('email_body_html', quill.root.innerHTML);
+                selectedFiles.forEach(file => formData.append('attachments', file, file.name));
+
+                handleSend('/send_emails', formData, sendEmailsBtn, { statusDiv: statusMessageDiv, progressBar: progressBar, resultsLog: resultsLogPre, summaryDiv: summaryMessageDiv, totalCount: recipients.length });
+            });
+
+            initiateMassGoSendBtn.addEventListener('click', () => {
+                if (massGoSendingActive) return;
+                if (!massGoCampaignSenderNameInput.value.trim() || !massGoEmailSubjectInput.value.trim() || massGoQuill.getText().trim().length === 0 || massGoRecipients.length === 0 || massGoAppPasswords.length === 0 || massGoSenderEmails.length === 0) { showFeedback('Campaign Name, Subject, Body, Recipients, Senders, and Passwords are all required for MassGo.', 'error'); return; }
+                if (massGoAppPasswords.length !== massGoSenderEmails.length) { showFeedback('Password and Sender email lists must have the same number of entries.', 'error'); return; }
+                if (!confirm(`Initiate MassGo campaign to ${massGoRecipients.length} recipients using ${massGoSenderEmails.length} sender accounts?`)) return;
+
+                const emailsPerAccount = document.getElementById('massGoEmailsPerAccount').value;
+                const delayBetweenEmails = document.getElementById('massGoDelayBetweenEmails').value;
+                const delayBetweenSenders = document.getElementById('massGoDelayBetweenSenders').value;
+                const shouldShuffle = document.getElementById('massGoShuffleRecipients').checked;
+                const skipPreflight = document.getElementById('massGoSkipPreflight').checked;
+                
+                let finalMassGoRecipients = [...massGoRecipients];
+                if (shouldShuffle) {
+                    shuffleArray(finalMassGoRecipients);
+                    showFeedback('Recipient list has been shuffled.', 'info');
+                }
+
+                const formData = new FormData();
+                formData.append('campaign_sender_name', massGoCampaignSenderNameInput.value.trim());
+                formData.append('app_passwords_list', JSON.stringify(massGoAppPasswords));
+                formData.append('sender_emails_list', JSON.stringify(massGoSenderEmails));
+                formData.append('email_subject', massGoEmailSubjectInput.value.trim());
+                formData.append('recipients', JSON.stringify(finalMassGoRecipients));
+                formData.append('email_body_html', massGoQuill.root.innerHTML);
+                massGoSelectedFiles.forEach(file => formData.append('attachments', file, file.name));
+                
+                formData.append('emails_per_account', emailsPerAccount);
+                formData.append('delay_between_emails', delayBetweenEmails);
+                formData.append('delay_between_senders', delayBetweenSenders);
+                formData.append('skip_preflight_check', skipPreflight);
+
+                handleSend('/send_massgo_emails', formData, initiateMassGoSendBtn, { statusDiv: massGoStatusMessageDiv, progressBar: massGoProgressBar, resultsLog: massGoResultsLogPre, summaryDiv: massGoSummaryMessageDiv, totalCount: massGoRecipients.length });
+            });
+
+            // --- AI & TOOLS ---
+            aiWriteAssistantBtn.addEventListener('click', () => {
+                if (!localStorage.getItem('foundssAiApiKey_v2')) { showFeedback('Google AI Studio API Key not set in Settings.', 'error'); document.querySelector('.neo-nav-button[data-section=\'settings\']').click(); return; }
+                aiWriterPrompt.value = ''; aiGeneratedTextContent = ''; aiWriterStatus.style.display = 'none'; aiInsertBtn.style.display = 'none'; aiWriterModal.style.display = 'flex'; aiWriterPrompt.focus();
+            });
+            aiCloseModalBtn.addEventListener('click', () => aiWriterModal.style.display = 'none');
+            aiGenerateBtn.addEventListener('click', async () => {
+                const prompt = aiWriterPrompt.value.trim(), apiKey = localStorage.getItem('foundssAiApiKey_v2');
+                if (!prompt) { showFeedback('Please enter a prompt for the AI.', 'warning'); return; }
+                updateStatus(aiWriterStatus, 'GENERATING...', 'info'); aiGenerateBtn.disabled = true; aiInsertBtn.style.display = 'none';
+                try {
+                    const response = await fetch('/api/ai_generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ api_key: apiKey, prompt: prompt }) });
+                    const data = await response.json();
+                    if (response.ok && data.generated_text !== undefined) {
+                        aiGeneratedTextContent = data.generated_text; aiWriterPrompt.value = aiGeneratedTextContent; updateStatus(aiWriterStatus, 'GENERATION COMPLETE. Review and insert.', 'success'); aiInsertBtn.style.display = 'inline-flex';
+                    } else { throw new Error(data.error || 'Failed to generate text.'); }
+                } catch (error) { updateStatus(aiWriterStatus, `ERROR: ${error.message}`, 'error'); showFeedback(error.message, 'error'); } 
+                finally { aiGenerateBtn.disabled = false; }
+            });
+            aiInsertBtn.addEventListener('click', () => { if (aiGeneratedTextContent) { quill.focus(); const selection = quill.getSelection(true) || { index: quill.getLength() }; quill.insertText(selection.index, aiGeneratedTextContent + '\n\n', Quill.sources.USER); aiWriterModal.style.display = 'none'; } });
+
+            extractEmailsBtn.addEventListener('click', () => {
+                const text = textToExtractEmails.value; const found = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g);
+                if (found) {
+                    const uniqueEmails = [...new Set(found.map(e => e.toLowerCase()))]; extractedEmailsOutput.textContent = uniqueEmails.join('\n'); extractedEmailsCountBadge.textContent = uniqueEmails.length; extractedEmailsCountBadge.style.display = 'inline-block'; copyExtractedEmailsBtn.style.display = 'inline-flex';
+                } else { extractedEmailsOutput.textContent = 'No email addresses found.'; extractedEmailsCountBadge.style.display = 'none'; copyExtractedEmailsBtn.style.display = 'none'; }
+            });
+            generateDorkBtn.addEventListener('click', () => {
+                let parts = [];
+                if(dorkKeywordsInput.value.trim()) parts.push(`"${dorkKeywordsInput.value.trim()}"`); if(dorkSiteInput.value.trim()) parts.push(`site:${dorkSiteInput.value.trim()}`); if(dorkFiletypeSelect.value) parts.push(`filetype:${dorkFiletypeSelect.value}`); if(dorkIntextInput.value.trim()) parts.push(`intext:"${dorkIntextInput.value.trim()}"`); if(dorkIntitleInput.value.trim()) parts.push(`intitle:"${dorkIntitleInput.value.trim()}"`);
+                const providers = dorkEmailProviderInput.value.trim().split(',').map(p=>p.trim()).filter(Boolean);
+                if(providers.length > 0) { parts.push(`(${providers.map(p => `intext:"@${p}"`).join(" OR ")})`); }
+                else if (parts.length > 0) { parts.push(`(intext:"@gmail.com" OR intext:"@yahoo.com" OR intext:"@outlook.com")`); }
+                const dork = parts.join(" ").trim();
+                generatedDorkOutput.textContent = dork || 'Provide criteria to generate a dork.'; copyDorkBtn.style.display = dork ? 'inline-flex' : 'none';
+            });
+            copyExtractedEmailsBtn.addEventListener('click', () => copyToClipboardHandler(() => extractedEmailsOutput.textContent, copyExtractedEmailsBtn, 'Extracted emails copied!'));
+            copyDorkBtn.addEventListener('click', () => copyToClipboardHandler(() => generatedDorkOutput.textContent, copyDorkBtn, 'Dork copied!'));
+
+            // --- INITIALIZE APP ---
+            initializeAppStartup();
+
+        } catch (globalErr) {
+            console.error("Critical JavaScript error on startup:", globalErr);
+            document.body.innerHTML = `<div style="padding:40px; text-align:center; font-family:sans-serif; background:#fff; color:#000;"><h1>A critical error occurred.</h1><p>The application cannot start. Please check the browser console (F12) for details and report the issue.</p><pre style="text-align:left; background:#eee; padding:20px; border-radius:8px; margin-top:20px; white-space:pre-wrap;">${globalErr.stack}</pre></div>`;
+        }
+    });
+    </script>
+</body>
+</html>
